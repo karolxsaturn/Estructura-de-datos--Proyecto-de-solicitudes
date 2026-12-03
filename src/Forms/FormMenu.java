@@ -127,7 +127,9 @@ public class FormMenu extends javax.swing.JFrame {
             switch (opc) {
 
                 case "Registro de solicitudes":
-
+                    FormRegSoli registro = new FormRegSoli();
+                    registro.setVisible(true);
+                    registro.setLocationRelativeTo(null); 
                     this.jCBOpciones.setSelectedIndex(0);
                     break;
 
