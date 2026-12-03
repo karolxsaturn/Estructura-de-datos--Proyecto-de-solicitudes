@@ -35,7 +35,7 @@ public class FormMenu extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         jCBOpciones = new javax.swing.JComboBox<>();
         jButAbrir = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        jButSalir = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -54,43 +54,43 @@ public class FormMenu extends javax.swing.JFrame {
         jButAbrir.setText("Abrir");
         jButAbrir.addActionListener(this::jButAbrirActionPerformed);
 
-        jButton2.setText("jButton2");
-        jButton2.addActionListener(this::jButton2ActionPerformed);
+        jButSalir.setText("Salir");
+        jButSalir.addActionListener(this::jButSalirActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(28, 28, 28)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jLabel1)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jLabel2)
-                                .addGap(18, 18, 18)
-                                .addComponent(jCBOpciones, javax.swing.GroupLayout.PREFERRED_SIZE, 395, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(191, 191, 191)
-                        .addComponent(jButAbrir)
-                        .addGap(71, 71, 71)
-                        .addComponent(jButton2)))
-                .addContainerGap(47, Short.MAX_VALUE))
+                .addGap(78, 78, 78)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addGroup(jPanel1Layout.createSequentialGroup()
+                            .addComponent(jLabel2)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jCBOpciones, javax.swing.GroupLayout.PREFERRED_SIZE, 395, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
+                            .addGap(141, 141, 141)
+                            .addComponent(jButAbrir, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGap(65, 65, 65)
+                            .addComponent(jButSalir, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGap(0, 0, Short.MAX_VALUE)))
+                    .addComponent(jLabel1))
+                .addContainerGap(79, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(19, 19, 19)
+                .addGap(24, 24, 24)
                 .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 150, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 30, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
                     .addComponent(jCBOpciones, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(36, 36, 36)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButAbrir)
-                    .addComponent(jButton2))
+                    .addComponent(jButSalir))
                 .addGap(57, 57, 57))
         );
 
@@ -98,7 +98,7 @@ public class FormMenu extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -108,67 +108,65 @@ public class FormMenu extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton2ActionPerformed
+    private void jButSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButSalirActionPerformed
+        try {
+            int opcion = javax.swing.JOptionPane.showConfirmDialog(this, "¿Estás seguro de que deseas salir?", "Confirmar salida", javax.swing.JOptionPane.YES_NO_OPTION, javax.swing.JOptionPane.QUESTION_MESSAGE);
+
+            if (opcion == javax.swing.JOptionPane.YES_OPTION) {
+                System.exit(0);
+            }
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this,"Ocurrió un error al intentar salir: " + e.getMessage(),"Error",javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_jButSalirActionPerformed
 
     private void jButAbrirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAbrirActionPerformed
         try {
             String opc = (String) this.jCBOpciones.getSelectedItem();
 
-            switch(opc){
-            
-            case "Registro de solicitudes":
-                
-            
-                this.jCBOpciones.setSelectedIndex(0);
-                break;
-        
-            case "Organización de solicitudes pendientes":
-                
-            
-                this.jCBOpciones.setSelectedIndex(0);
-                break;
-                
-            case "Atención y seguimiento ":
-                
-            
-                this.jCBOpciones.setSelectedIndex(0);
-                break;
-                
-            case "Historial de operaciones":
-                
-            
-                this.jCBOpciones.setSelectedIndex(0);
-                break;
-                
-            case "Consulta, búsqueda y ordenamiento":
-                
-            
-                this.jCBOpciones.setSelectedIndex(0);
-                break;
-                
-            case "Índice de solicitudes y estadísticas":
-                
-            
-                this.jCBOpciones.setSelectedIndex(0);
-                break;
-                
-            case "Mapa de conexiones de la institución":
-                
-            
-                this.jCBOpciones.setSelectedIndex(0);
-                break;    
-                
+            switch (opc) {
+
+                case "Registro de solicitudes":
+
+                    this.jCBOpciones.setSelectedIndex(0);
+                    break;
+
+                case "Organización de solicitudes pendientes":
+
+                    this.jCBOpciones.setSelectedIndex(0);
+                    break;
+
+                case "Atención y seguimiento ":
+
+                    this.jCBOpciones.setSelectedIndex(0);
+                    break;
+
+                case "Historial de operaciones":
+
+                    this.jCBOpciones.setSelectedIndex(0);
+                    break;
+
+                case "Consulta, búsqueda y ordenamiento":
+
+                    this.jCBOpciones.setSelectedIndex(0);
+                    break;
+
+                case "Índice de solicitudes y estadísticas":
+
+                    this.jCBOpciones.setSelectedIndex(0);
+                    break;
+
+                case "Mapa de conexiones de la institución":
+
+                    this.jCBOpciones.setSelectedIndex(0);
+                    break;
+
                 default:
                     JOptionPane.showMessageDialog(rootPane, "Seleccione alguna opción para entrar");
-                return;
-        }
-            
-            
-            
-            
-        }catch (Exception e) {
+                    return;
+            }
+
+        } catch (Exception e) {
             JOptionPane.showMessageDialog(rootPane, "Algo salio mal, intenta mas tarde");
         }
     }//GEN-LAST:event_jButAbrirActionPerformed
@@ -200,7 +198,7 @@ public class FormMenu extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButAbrir;
-    private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButSalir;
     private javax.swing.JComboBox<String> jCBOpciones;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
