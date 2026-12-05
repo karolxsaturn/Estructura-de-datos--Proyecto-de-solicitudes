@@ -11,12 +11,12 @@ package Classes;
 
 public class Datos {
 
-    public static final int MAX = 15;
-    public static Solicitud[] soli = new Solicitud[MAX];
+    public static final int tot = 15;
+    public static Solicitud[] soli = new Solicitud[tot];
     public static int cont = 0;
 
     public static boolean lleno() {
-        return cont == MAX;
+        return cont == tot;
     }
     
     public static boolean folioExis(int folio) {
