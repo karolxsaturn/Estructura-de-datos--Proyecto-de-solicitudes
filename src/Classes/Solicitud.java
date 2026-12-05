@@ -10,6 +10,7 @@ package Classes;
  */
 public class Solicitud {
 
+    //atributos
     private int folio;
     private String nombreUsuario;
     private String departamento;
@@ -20,8 +21,8 @@ public class Solicitud {
     private String estado; 
     private String solucion;   
 
+    //constructor con parámetros
     public Solicitud(int folio, String nombreUsuario, String departamento, String descripcion, String tipoProblema, String prioridad, String fechaRegistro){
-        
         this.folio = folio;
         this.nombreUsuario = nombreUsuario;
         this.departamento = departamento;
@@ -33,6 +34,7 @@ public class Solicitud {
         this.solucion = "";
     }
 
+    //getters y setters
     public int getFolio() {
         return folio;
     }
