@@ -5,6 +5,8 @@
 package Forms;
 
 import javax.swing.JOptionPane;
+import Classes.Datos;
+import Classes.DatosPrueba;
 
 /**
  *
@@ -14,13 +16,17 @@ public class FormMenu extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormMenu.class.getName());
 
+    //atributos
+    private Datos datos = new Datos();
+
     /**
      * Creates new form FormMenu
      */
     public FormMenu() {
         initComponents();
         setLocationRelativeTo(null);
-    }
+        DatosPrueba prueba = new DatosPrueba();
+       }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -50,7 +56,7 @@ public class FormMenu extends javax.swing.JFrame {
         jLabel2.setForeground(new java.awt.Color(0, 0, 0));
         jLabel2.setText("Escoja alguna opción");
 
-        jCBOpciones.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Registro de solicitudes", "Organización de solicitudes pendientes", "Historial de operaciones ", "Consulta, búsqueda y ordenamiento", "Índice de solicitudes y estadísticas", "Mapa de conexiones de la institución" }));
+        jCBOpciones.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Registro de solicitudes", "Organización de solicitudes pendientes", "Historial de operaciones", "Consulta, búsqueda y ordenamiento", "Índice de solicitudes y estadísticas", "Mapa de conexiones de la institución" }));
 
         jButAbrir.setText("Abrir");
         jButAbrir.addActionListener(this::jButAbrirActionPerformed);
@@ -120,7 +126,7 @@ public class FormMenu extends javax.swing.JFrame {
                 System.exit(0);
             }
         } catch (Exception e) {
-            javax.swing.JOptionPane.showMessageDialog(this,"Ocurrió un error al intentar salir: " + e.getMessage(),"Error",javax.swing.JOptionPane.ERROR_MESSAGE);
+            javax.swing.JOptionPane.showMessageDialog(this, "Ocurrió un error al intentar salir: " + e.getMessage(), "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_jButSalirActionPerformed
 
@@ -132,17 +138,20 @@ public class FormMenu extends javax.swing.JFrame {
 
                 case "Registro de solicitudes":
                     FormModulo1 registro = new FormModulo1();
+                    registro.setDatos(datos);
                     registro.setVisible(true);
-                    registro.setLocationRelativeTo(null); 
+                    registro.setLocationRelativeTo(null);
                     this.jCBOpciones.setSelectedIndex(0);
                     break;
 
                 case "Organización de solicitudes pendientes":
-
+                    FormModulo2 pendientes = new FormModulo2();
+                    pendientes.setDatos(datos);
+                    pendientes.setVisible(true);
                     this.jCBOpciones.setSelectedIndex(0);
                     break;
 
-                case "Atención y seguimiento ":
+                case "Atención y seguimiento":
 
                     this.jCBOpciones.setSelectedIndex(0);
                     break;

@@ -5,6 +5,7 @@
 package Forms;
 
 import Classes.Datos;
+import Classes.DatosPrueba;
 import Classes.Solicitud;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
@@ -22,14 +23,18 @@ public class FormModulo1 extends javax.swing.JFrame {
      */
     //atributos
     private Datos datos;
-    DefaultTableModel modelo; 
-        
-
+    private DefaultTableModel modelo;
+    private DatosPrueba prueba;
+    
     public FormModulo1() {
         initComponents();
-        datos = new Datos();
         modelo = (DefaultTableModel) jTabSoli.getModel();
         setLocationRelativeTo(null);
+        this.prueba = new DatosPrueba();
+    }
+
+    public void setDatos(Datos datos) {
+        this.datos = datos;
         actualizarTab();
     }
 
@@ -65,7 +70,7 @@ public class FormModulo1 extends javax.swing.JFrame {
         jTabSoli = new javax.swing.JTable();
         jButAleatorio = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jPanel1.setBackground(new java.awt.Color(138, 41, 62));
 
@@ -135,6 +140,7 @@ public class FormModulo1 extends javax.swing.JFrame {
         jScrollPane1.setViewportView(jTabSoli);
 
         jButAleatorio.setText("Aleatorio");
+        jButAleatorio.addActionListener(this::jButAleatorioActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -261,10 +267,10 @@ public class FormModulo1 extends javax.swing.JFrame {
             if (datos.lleno()) {
                 JOptionPane.showMessageDialog(this, "El arreglo está lleno (solo acepta un máximo 15 solicitudes)!!");
                 return;
-            }else if (folio <= 0) {
+            } else if (folio <= 0) {
                 JOptionPane.showMessageDialog(rootPane, "El folio debe de ser mayor a 0!!");
                 return;
-            }  else if (datos.folioExis(folio)) {
+            } else if (datos.folioExis(folio)) {
                 JOptionPane.showMessageDialog(this, "Ya existe una solicitud con ese folio!!");
                 return;
             } else if (nombre.equals("") || desc.equals("") || fecha.equals("") || jCBDepar.getSelectedIndex() == 0 || jCBTipProb.getSelectedIndex() == 0 || jCBPriori.getSelectedIndex() == 0) {
@@ -276,10 +282,9 @@ public class FormModulo1 extends javax.swing.JFrame {
                 //la agrega en el arreglo
                 datos.agregar(soli);
                 actualizarTab();
-                limpiarCamp();
                 JOptionPane.showMessageDialog(this, "Solicitud registrada con éxito!!!");
-                 
-           }
+
+            }
             //excepciones
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(this, "El folio debe ser un número entero.");
@@ -291,6 +296,17 @@ public class FormModulo1 extends javax.swing.JFrame {
     private void jButLimpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpActionPerformed
         limpiarCamp();
     }//GEN-LAST:event_jButLimpActionPerformed
+
+    private void jButAleatorioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatorioActionPerformed
+        Solicitud s = prueba.generar(datos);
+        jTFFolio.setText(s.getFolio() + "");
+        jTFNomUsu.setText(s.getNombreUsuario());
+        jCBDepar.setSelectedItem(s.getDepartamento());
+        jTFDescProb.setText(s.getDescripcion());
+        jCBTipProb.setSelectedItem(s.getTipoProblema());
+        jCBPriori.setSelectedItem(s.getPrioridad());
+        jTFFechaReg.setText(s.getFechaRegistro());
+    }//GEN-LAST:event_jButAleatorioActionPerformed
 
     private void actualizarTab() {
         modelo.setRowCount(0); // borra las filas actuales
@@ -308,7 +324,6 @@ public class FormModulo1 extends javax.swing.JFrame {
         this.jCBDepar.setSelectedIndex(0);
         this.jCBTipProb.setSelectedIndex(0);
         this.jCBPriori.setSelectedIndex(0);
-        this.modelo.setRowCount(0);
     }
 
     /**
