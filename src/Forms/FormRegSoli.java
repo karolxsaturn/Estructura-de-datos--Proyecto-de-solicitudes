@@ -22,9 +22,13 @@ public class FormRegSoli extends javax.swing.JFrame {
      */
     //atributos
     private Datos datos;
+    DefaultTableModel modelo; 
+        
 
     public FormRegSoli() {
         initComponents();
+        datos = new Datos();
+        modelo = (DefaultTableModel) jTabSoli.getModel();
         setLocationRelativeTo(null);
         actualizarTab();
     }
@@ -251,6 +255,7 @@ public class FormRegSoli extends javax.swing.JFrame {
                 return;
             }else if (folio <= 0) {
                 JOptionPane.showMessageDialog(rootPane, "El folio debe de ser mayor a 0!!");
+                return;
             }  else if (datos.folioExis(folio)) {
                 JOptionPane.showMessageDialog(this, "Ya existe una solicitud con ese folio!!");
                 return;
@@ -265,7 +270,8 @@ public class FormRegSoli extends javax.swing.JFrame {
                 actualizarTab();
                 limpiarCamp();
                 JOptionPane.showMessageDialog(this, "Solicitud registrada con éxito!!!");
-            }
+                 
+           }
             //excepciones
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(this, "El folio debe ser un número entero.");
@@ -279,23 +285,22 @@ public class FormRegSoli extends javax.swing.JFrame {
     }//GEN-LAST:event_jButLimpActionPerformed
 
     private void actualizarTab() {
-        DefaultTableModel modelo = (DefaultTableModel) jTabSoli.getModel();
         modelo.setRowCount(0); // borra las filas actuales
         for (int i = 0; i < datos.getCont(); i++) {
             Solicitud s = datos.getSoli(i);
-            modelo.addRow(new Object[]{s.getFolio(), s.getNombreUsuario(), s.getDepartamento(), s.getDescripcion(), s.getTipoProblema(), s.getPrioridad(), s.getFechaRegistro(), s.getEstado()});
+            this.modelo.addRow(new Object[]{s.getFolio(), s.getNombreUsuario(), s.getDepartamento(), s.getDescripcion(), s.getTipoProblema(), s.getPrioridad(), s.getFechaRegistro(), s.getEstado()});
         }
     }
 
     private void limpiarCamp() {
-        jTFFolio.setText("");
-        jTFNomUsu.setText("");
-        jTFDescProb.setText("");
-        jTFFechaReg.setText("");
-        jCBDepar.setSelectedIndex(0);
-        jCBTipProb.setSelectedIndex(0);
-        jCBPriori.setSelectedIndex(0);
-        jTFFolio.requestFocus();
+        this.jTFFolio.setText("");
+        this.jTFNomUsu.setText("");
+        this.jTFDescProb.setText("");
+        this.jTFFechaReg.setText("");
+        this.jCBDepar.setSelectedIndex(0);
+        this.jCBTipProb.setSelectedIndex(0);
+        this.jCBPriori.setSelectedIndex(0);
+        this.modelo.setRowCount(0);
     }
 
     /**
