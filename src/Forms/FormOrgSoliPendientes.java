@@ -23,7 +23,6 @@ public class FormOrgSoliPendientes extends javax.swing.JFrame {
     public FormOrgSoliPendientes() {
         initComponents();
         setLocationRelativeTo(null);
-        actualizarTab();
     }
 
     /**
@@ -221,90 +220,16 @@ public class FormOrgSoliPendientes extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButConsuSigActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButConsuSigActionPerformed
-        if (Datos.cont == 0) {
-            JOptionPane.showMessageDialog(this, "No hay solicitudes registradas.");
-        }
-        actualizarTab();
+        
     }//GEN-LAST:event_jButConsuSigActionPerformed
 
     private void jButInsertarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButInsertarActionPerformed
-        try {
-            if (Datos.lleno()) {
-                JOptionPane.showMessageDialog(this, "El arreglo está lleno (máximo 15 solicitudes).");
-                return;
-            }
-
-            String folioTxt = jTFFolio.getText().trim();
-            String nombre = jTFNomUsu.getText().trim();
-            String desc = jTFDescProb.getText().trim();
-            String fecha = jTFFechaReg.getText().trim();
-
-            if (folioTxt.isEmpty() || nombre.isEmpty() || desc.isEmpty()
-                    || fecha.isEmpty()
-                    || jCBDepar.getSelectedIndex() == 0
-                    || jCBTipProb.getSelectedIndex() == 0
-                    || jCBPriori.getSelectedIndex() == 0) {
-                JOptionPane.showMessageDialog(this, "Complete todos los campos.");
-                return;
-            }
-
-            int folio = Integer.parseInt(folioTxt);
-            if (folio <= 0) {
-                JOptionPane.showMessageDialog(this, "El folio debe ser un número mayor a 0.");
-                return;
-            }
-            if (Datos.folioExis(folio)) {
-                JOptionPane.showMessageDialog(this, "Ya existe una solicitud con ese folio.");
-                return;
-            }
-
-            Solicitud s = new Solicitud(folio, nombre,
-                    (String) jCBDepar.getSelectedItem(), desc,
-                    (String) jCBTipProb.getSelectedItem(),
-                    (String) jCBPriori.getSelectedItem(),
-                    fecha);
-
-            Datos.agregar(s);
-            actualizarTab();
-            limpiarCamp();
-            JOptionPane.showMessageDialog(this, "Solicitud registrada correctamente.");
-
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "El folio debe ser un número entero.");
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Ocurrió un error: " + e.getMessage());
-        }
-
-
+        
     }//GEN-LAST:event_jButInsertarActionPerformed
 
     private void jButAtenderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAtenderActionPerformed
-        limpiarCamp();
+    
     }//GEN-LAST:event_jButAtenderActionPerformed
-
-    private void actualizarTab() {
-        DefaultTableModel modelo = (DefaultTableModel) jTabCola.getModel();
-        modelo.setRowCount(0); // borra las filas actuales
-        for (int i = 0; i < Datos.cont; i++) {
-            Solicitud s = Datos.soli[i];
-            modelo.addRow(new Object[]{
-                s.getFolio(), s.getNombreUsuario(), s.getDepartamento(),
-                s.getDescripcion(), s.getTipoProblema(), s.getPrioridad(),
-                s.getFechaRegistro(), s.getEstado()
-            });
-        }
-    }
-
-    private void limpiarCamp() {
-        jTFFolio.setText("");
-        jTFNomUsu.setText("");
-        jTFDescProb.setText("");
-        jTFFechaReg.setText("");
-        jCBDepar.setSelectedIndex(0);
-        jCBTipProb.setSelectedIndex(0);
-        jCBPriori.setSelectedIndex(0);
-        jTFFolio.requestFocus();
-    }
 
     /**
      * @param args the command line arguments
