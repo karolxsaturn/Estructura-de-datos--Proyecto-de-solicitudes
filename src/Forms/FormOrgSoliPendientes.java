@@ -20,9 +20,15 @@ public class FormOrgSoliPendientes extends javax.swing.JFrame {
     /**
      * Creates new form FormRegSoli
      */
+    
+    //atributos
+    private Datos datos;
+    
     public FormOrgSoliPendientes() {
+        this.datos=datos;
         initComponents();
         setLocationRelativeTo(null);
+        //actualizar();
     }
 
     /**
@@ -196,9 +202,9 @@ public class FormOrgSoliPendientes extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel3)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel4))
-                .addGap(37, 37, 37)
+                    .addComponent(jLabel4)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(55, 55, 55)
                 .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(46, Short.MAX_VALUE))
         );

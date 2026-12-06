@@ -18,16 +18,18 @@ public class Datos {
     private int cont;
     //pila del historial del operaciones
     private Stack<String> historial;
+    //cola de pendientes
+    private colaPrioridad fila;
 
     //constructor
     public Datos() {
         soli = new Solicitud[tot];
         cont = 0;
         historial = new Stack<>(3*tot);//se multiplica por tres porque se pueden generar 3 operaciones
+        fila = new colaPrioridad();
     }
 
     //getters y setters
-    
     //devuelve todo el arreglo
     public Solicitud[] getSoli() {
         return soli;
@@ -56,6 +58,15 @@ public class Datos {
     public void setHistorial(Stack<String> historial) {
         this.historial = historial;
     }
+
+    public colaPrioridad getCola() {
+        return fila;
+    }
+
+    public void setCola(colaPrioridad fila) {
+        this.fila = fila;
+    }
+    
     
     //verifica si el arreglo ya no tiene espacio
     public boolean lleno() {
@@ -81,6 +92,24 @@ public class Datos {
         cont++;
         return true;
     }
-    
+     //devuelve la solicitud con ese folio o null si no existe
+    public Solicitud buscar(int folio) {
+        for (int i = 0; i < cont; i++) {
+            if (soli[i].getFolio() == folio) {
+                return soli[i];
+            }
+        }
+        return null;
+    }
+
+    //saca de la cola la solicitud que sigue la pasa a "En atención" y registra la operacion en el historial devuelve null si la cola está vacia
+    public Solicitud atender() {
+        Solicitud s = fila.atender();
+        if (s != null) {
+            s.setEstado("En atención");
+            historial.push("Inicio atención folio " + s.getFolio());
+        }
+        return s;
+    }
 
 }
