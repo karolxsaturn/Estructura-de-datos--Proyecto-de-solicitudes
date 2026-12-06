@@ -20,6 +20,10 @@ public class FormRegSoli extends javax.swing.JFrame {
     /**
      * Creates new form FormRegSoli
      */
+    
+    //atributos
+    private Datos datos;
+    
     public FormRegSoli() {
         initComponents();
         setLocationRelativeTo(null);
@@ -228,7 +232,7 @@ public class FormRegSoli extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButConsuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButConsuActionPerformed
-        if (Datos.cont == 0) {
+        if (datos.getCont() == 0) {
             JOptionPane.showMessageDialog(this, "No hay solicitudes registradas.");
         }
         actualizarTab();
@@ -236,7 +240,7 @@ public class FormRegSoli extends javax.swing.JFrame {
 
     private void jButRegisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButRegisActionPerformed
         try {
-            if (Datos.lleno()) {
+            if (datos.lleno()) {
                 JOptionPane.showMessageDialog(this, "El arreglo está lleno (máximo 15 solicitudes).");
                 return;
             }
@@ -260,7 +264,7 @@ public class FormRegSoli extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(this, "El folio debe ser un número mayor a 0.");
                 return;
             }
-            if (Datos.folioExis(folio)) {
+            if (datos.folioExis(folio)) {
                 JOptionPane.showMessageDialog(this, "Ya existe una solicitud con ese folio.");
                 return;
             }
@@ -271,7 +275,7 @@ public class FormRegSoli extends javax.swing.JFrame {
                     (String) jCBPriori.getSelectedItem(),
                     fecha);
 
-            Datos.agregar(s);
+            datos.agregar(s);
             actualizarTab();
             limpiarCamp();
             JOptionPane.showMessageDialog(this, "Solicitud registrada correctamente.");
@@ -281,8 +285,6 @@ public class FormRegSoli extends javax.swing.JFrame {
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Ocurrió un error: " + e.getMessage());
         }
-
-
     }//GEN-LAST:event_jButRegisActionPerformed
 
     private void jButLimpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpActionPerformed
@@ -292,13 +294,8 @@ public class FormRegSoli extends javax.swing.JFrame {
     private void actualizarTab() {
         DefaultTableModel modelo = (DefaultTableModel) jTabSoli.getModel();
         modelo.setRowCount(0); // borra las filas actuales
-        for (int i = 0; i < Datos.cont; i++) {
-            Solicitud s = Datos.soli[i];
-            modelo.addRow(new Object[]{
-                s.getFolio(), s.getNombreUsuario(), s.getDepartamento(),
-                s.getDescripcion(), s.getTipoProblema(), s.getPrioridad(),
-                s.getFechaRegistro(), s.getEstado()
-            });
+        for (int i = 0; i < datos.getCont(); i++) {
+            Solicitud s = datos.getSolicitud(i);
         }
     }
 

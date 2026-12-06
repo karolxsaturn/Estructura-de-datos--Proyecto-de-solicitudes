@@ -233,7 +233,5 @@ public class Stack<T> {
         } else {
             JOptionPane.showMessageDialog(null, "Stack is empty");
         }
-    }
-           
-           
+    }        
 }

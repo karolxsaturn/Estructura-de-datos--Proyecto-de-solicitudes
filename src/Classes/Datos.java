@@ -10,16 +10,54 @@ package Classes;
  */
 
 public class Datos {
-
+    //constante
     public static final int tot = 15;
-    public static Solicitud[] soli = new Solicitud[tot];
-    public static int cont = 0;
+    
+    //atributos
+    private Solicitud[] soli;
+    private int cont;
+    //pila del historial del operaciones
+    private Stack<String> historial;
 
-    public static boolean lleno() {
+    //constructor
+    public Datos() {
+        soli = new Solicitud[tot];
+        cont = 0;
+        historial = new Stack<>(3*tot);//se multiplica por tres porque se pueden generar 3 operaciones
+    }
+
+    //getters y setters
+    public Solicitud[] getSoli() {
+        return soli;
+    }
+
+    public void setSoli(Solicitud[] soli) {
+        this.soli = soli;
+    }
+
+    public int getCont() {
+        return cont;
+    }
+
+    public void setCont(int cont) {
+        this.cont = cont;
+    }   
+    
+    public Stack<String> getHistorial() {
+        return historial;
+    }
+
+    public void setHistorial(Stack<String> historial) {
+        this.historial = historial;
+    }
+    
+    //verifica si el arreglo ya no tiene espacio
+    public boolean lleno() {
         return cont == tot;
     }
     
-    public static boolean folioExis(int folio) {
+    //valida si ya hay una solicitud con ese folio recorre las posiciones ocupadas
+    public boolean folioExis(int folio) {
         for (int i = 0; i < cont; i++) {
             if (soli[i].getFolio() == folio) {
                 return true;
@@ -28,7 +66,8 @@ public class Datos {
         return false;
     }
 
-    public static boolean agregar(Solicitud s) {
+    //se encarga de guardar la solicitud en la posicion libre y registra la operacion en el historial
+    public boolean agregar(Solicitud s) {
         if (lleno() || folioExis(s.getFolio())) {
             return false;
         }

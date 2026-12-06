@@ -99,6 +99,14 @@ public class Queue<T> {
         return lgth;
     }
 
+    //lee un elemento del frente sin sacarlo
+    public T get(int i) {
+        if (i < 0 || i >= length()) {
+            return null;
+        }
+        return array[(front + i) % array.length];
+    }
+
     public void switchQ() {
         if (this.length() >= 2) {
             Stack<T> auxS = new Stack(this.length());
