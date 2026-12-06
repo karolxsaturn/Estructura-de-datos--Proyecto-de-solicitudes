@@ -98,6 +98,8 @@
                                   <Component id="jButConsuSig" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Component id="jButAtender" min="-2" pref="108" max="-2" attributes="0"/>
+                                  <EmptySpace max="-2" attributes="0"/>
+                                  <Component id="jButAleatorio" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <Group type="102" alignment="0" attributes="0">
                                   <Component id="jLabel4" min="-2" pref="41" max="-2" attributes="0"/>
@@ -136,6 +138,7 @@
                       <Component id="jButInsertar" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="jButConsuSig" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="jButAtender" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="jButAleatorio" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
@@ -379,6 +382,11 @@
             </Component>
           </SubComponents>
         </Container>
+        <Component class="javax.swing.JButton" name="jButAleatorio">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Aleatorio"/>
+          </Properties>
+        </Component>
       </SubComponents>
     </Container>
   </SubComponents>
