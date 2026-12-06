@@ -5,6 +5,8 @@
 package Forms;
 
 import Classes.Datos;
+import Classes.DatosPrueba;
+import Classes.Node;
 import Classes.Solicitud;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
@@ -20,9 +22,28 @@ public class FormModulo3 extends javax.swing.JFrame {
     /**
      * Creates new form FormRegSoli
      */
+    //atributos
+    private Datos datos;
+    private DatosPrueba prueba;
+    private Node actual;
+    //creamos una clase usando metodos de la clase graphics que vimos en poo
+    private PanelLista panelLista;
+    private int pos;
+
     public FormModulo3() {
         initComponents();
         setLocationRelativeTo(null);
+        this.panelLista = new PanelLista();
+        this.prueba = new DatosPrueba();
+        this.pos = -1;
+    }
+
+    public void setDatos(Datos datos) {
+        this.datos = datos;
+        actualizar();
+        panelLista.setPreferredSize(new java.awt.Dimension(756, 110));
+        jPanHisSoli.setLayout(new java.awt.BorderLayout());
+        jPanHisSoli.add(panelLista, java.awt.BorderLayout.CENTER);
     }
 
     /**
@@ -69,7 +90,7 @@ public class FormModulo3 extends javax.swing.JFrame {
         ));
         jScrollPane2.setViewportView(jTable1);
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jPanel1.setBackground(new java.awt.Color(138, 41, 62));
 
@@ -110,10 +131,13 @@ public class FormModulo3 extends javax.swing.JFrame {
         jScrollPane3.setViewportView(jTAActRealizada);
 
         jButResSoli.setText("Resolver Solicitud");
+        jButResSoli.addActionListener(this::jButResSoliActionPerformed);
 
         jButIniAte.setText("Iniciar Atención");
+        jButIniAte.addActionListener(this::jButIniAteActionPerformed);
 
         jButRecLis.setText("Recorrer Lista");
+        jButRecLis.addActionListener(this::jButRecLisActionPerformed);
 
         javax.swing.GroupLayout jPanHisSoliLayout = new javax.swing.GroupLayout(jPanHisSoli);
         jPanHisSoli.setLayout(jPanHisSoliLayout);
@@ -161,6 +185,7 @@ public class FormModulo3 extends javax.swing.JFrame {
         jLabel7.setText("Último");
 
         jButAleatorio.setText("Aleatorio");
+        jButAleatorio.addActionListener(this::jButAleatorioActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -174,7 +199,7 @@ public class FormModulo3 extends javax.swing.JFrame {
                         .addGap(248, 248, 248)
                         .addComponent(jLabel2))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addContainerGap(459, Short.MAX_VALUE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jButAleatorio)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jButIniAte)
@@ -218,7 +243,7 @@ public class FormModulo3 extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                     .addComponent(jScrollPane3))
-                .addGap(18, 18, 18)
+                .addGap(28, 28, 28)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButResSoli)
                     .addComponent(jButRecLis)
@@ -243,7 +268,7 @@ public class FormModulo3 extends javax.swing.JFrame {
                 .addComponent(jLabel5)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(21, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -259,6 +284,106 @@ public class FormModulo3 extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jButIniAteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButIniAteActionPerformed
+        int fila = jTabPend.getSelectedRow();
+        if (fila == -1) {
+            JOptionPane.showMessageDialog(this, "Seleccione una solicitud de la tabla.");
+            return;
+        }
+        Solicitud s = datos.buscar((int) jTabPend.getValueAt(fila, 0));
+        if (!s.getEstado().equals("Por atender")) {
+            JOptionPane.showMessageDialog(this, "Esa solicitud ya está en atención.");
+        } else {
+            datos.iniciarAtencion(s);
+            actualizar();
+        }
+    }//GEN-LAST:event_jButIniAteActionPerformed
+
+    private void jButResSoliActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButResSoliActionPerformed
+        int fila = jTabPend.getSelectedRow();
+        if (fila == -1) {
+            JOptionPane.showMessageDialog(this, "Seleccione una solicitud de la tabla.");
+            return;
+        }
+        Solicitud s = datos.buscar((int) jTabPend.getValueAt(fila, 0));
+        String texto = jTAActRealizada.getText();
+
+        if (!s.getEstado().equals("En atención")) {
+            JOptionPane.showMessageDialog(this, "Primero debe iniciar la atención de esa solicitud.");
+        } else if (texto.equals("")) {
+            JOptionPane.showMessageDialog(this, "Escriba la actividad realizada.");
+        } else {
+            datos.resolver(s, texto);
+            jTAActRealizada.setText("");
+            actual = null;
+            pos = -1;
+            actualizar();
+            JOptionPane.showMessageDialog(this, "Solicitud resuelta.");
+        }
+    }//GEN-LAST:event_jButResSoliActionPerformed
+
+    private void jButRecLisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButRecLisActionPerformed
+        if (datos.getResueltas().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "La lista está vacía.");
+            return;
+        }
+        if (actual == null) {
+            actual = datos.getResueltas().getHead();
+            pos = 0;
+        } else {
+            actual = actual.getLink();
+            pos++;
+        }
+
+        if (actual == null) {
+            pos = -1;
+            jTAActRealizada.setText("");
+            jTabSoliResu.clearSelection();
+            JOptionPane.showMessageDialog(this, "Fin de la lista.");
+        } else {
+            jTAActRealizada.setText(((Solicitud) actual.getData()).getSolucion());
+            jTabSoliResu.setRowSelectionInterval(pos, pos);
+        }
+        panelLista.setActual(actual);
+        panelLista.repaint();
+    }//GEN-LAST:event_jButRecLisActionPerformed
+
+    private void jButAleatorioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatorioActionPerformed
+        jTAActRealizada.setText(prueba.solucionAlAzar());
+    }//GEN-LAST:event_jButAleatorioActionPerformed
+    private void actualizar() {
+        actualizarPorAtender();
+        actualizarResueltas();
+        panelLista.setLista(datos.getResueltas());
+        panelLista.setActual(actual);
+        panelLista.repaint();
+    }
+
+    private void actualizarPorAtender() {
+        DefaultTableModel modelo = (DefaultTableModel) jTabPend.getModel();
+        modelo.setRowCount(0);
+        for (int i = 0; i < datos.getCont(); i++) {
+            Solicitud s = datos.getSoli(i);
+            if (s.getEstado().equals("Por atender") || s.getEstado().equals("En atención")) {
+                modelo.addRow(new Object[]{s.getFolio(), s.getNombreUsuario(),
+                    s.getTipoProblema(), s.getPrioridad(), s.getEstado()});
+            }
+        }
+    }
+
+// Recorre la lista enlazada nodo por nodo y llena la tabla.
+    private void actualizarResueltas() {
+        DefaultTableModel modelo = (DefaultTableModel) jTabSoliResu.getModel();
+        modelo.setRowCount(0);
+        Node n = datos.getResueltas().getHead();
+        while (n != null) {
+            Solicitud s = (Solicitud) n.getData();
+            modelo.addRow(new Object[]{s.getFolio(), s.getNombreUsuario(),
+                s.getTipoProblema(), s.getPrioridad(), s.getSolucion()});
+            n = n.getLink();
+        }
+    }
 
     /**
      * @param args the command line arguments

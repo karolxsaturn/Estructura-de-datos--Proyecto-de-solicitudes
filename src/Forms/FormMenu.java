@@ -26,7 +26,7 @@ public class FormMenu extends javax.swing.JFrame {
         initComponents();
         setLocationRelativeTo(null);
         DatosPrueba prueba = new DatosPrueba();
-       }
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -119,6 +119,7 @@ public class FormMenu extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButSalirActionPerformed
+        //
         try {
             int opcion = javax.swing.JOptionPane.showConfirmDialog(this, "¿Estás seguro de que deseas salir?", "Confirmar salida", javax.swing.JOptionPane.YES_NO_OPTION, javax.swing.JOptionPane.QUESTION_MESSAGE);
 
@@ -152,7 +153,9 @@ public class FormMenu extends javax.swing.JFrame {
                     break;
 
                 case "Atención y seguimiento":
-
+                    FormModulo3 atencion = new FormModulo3();
+                    atencion.setDatos(datos);
+                    atencion.setVisible(true);
                     this.jCBOpciones.setSelectedIndex(0);
                     break;
 
