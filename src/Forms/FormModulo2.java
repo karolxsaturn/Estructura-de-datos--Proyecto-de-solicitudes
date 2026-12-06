@@ -13,9 +13,9 @@ import javax.swing.table.DefaultTableModel;
  *
  * @author erick
  */
-public class FormOrgSoliPendientes extends javax.swing.JFrame {
+public class FormModulo2 extends javax.swing.JFrame {
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormOrgSoliPendientes.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormModulo2.class.getName());
 
     /**
      * Creates new form FormRegSoli
@@ -24,11 +24,10 @@ public class FormOrgSoliPendientes extends javax.swing.JFrame {
     //atributos
     private Datos datos;
     
-    public FormOrgSoliPendientes() {
-        this.datos=datos;
+    public FormModulo2() {
         initComponents();
         setLocationRelativeTo(null);
-        //actualizar();
+        
     }
 
     /**
@@ -259,7 +258,7 @@ public class FormOrgSoliPendientes extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new FormOrgSoliPendientes().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new FormModulo2().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

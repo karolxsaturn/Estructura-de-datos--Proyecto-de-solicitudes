@@ -13,14 +13,14 @@ import javax.swing.table.DefaultTableModel;
  *
  * @author erick
  */
-public class FormAteYSegimiento extends javax.swing.JFrame {
+public class FormModulo3 extends javax.swing.JFrame {
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormAteYSegimiento.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormModulo3.class.getName());
 
     /**
      * Creates new form FormRegSoli
      */
-    public FormAteYSegimiento() {
+    public FormModulo3() {
         initComponents();
         setLocationRelativeTo(null);
     }
@@ -274,7 +274,7 @@ public class FormAteYSegimiento extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new FormAteYSegimiento().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new FormModulo3().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

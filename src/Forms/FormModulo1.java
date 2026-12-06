@@ -13,19 +13,19 @@ import javax.swing.table.DefaultTableModel;
  *
  * @author erick
  */
-public class FormRegSoli extends javax.swing.JFrame {
+public class FormModulo1 extends javax.swing.JFrame {
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormRegSoli.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormModulo1.class.getName());
 
     /**
-     * Creates new form FormRegSoli
+     * Creates new form FormModulo1
      */
     //atributos
     private Datos datos;
     DefaultTableModel modelo; 
         
 
-    public FormRegSoli() {
+    public FormModulo1() {
         initComponents();
         datos = new Datos();
         modelo = (DefaultTableModel) jTabSoli.getModel();
@@ -325,7 +325,7 @@ public class FormRegSoli extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new FormRegSoli().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new FormModulo1().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
