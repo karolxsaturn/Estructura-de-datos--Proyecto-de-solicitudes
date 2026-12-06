@@ -287,7 +287,7 @@ public class FormRegSoli extends javax.swing.JFrame {
     DefaultTableModel modelo = (DefaultTableModel) jTabSoli.getModel();
     modelo.setRowCount(0); // borra las filas actuales
     for (int i = 0; i < datos.getCont(); i++) {
-        Solicitud s = datos.getSoli()[i];
+        Solicitud s = datos.getSoli(i);
         modelo.addRow(new Object[]{s.getFolio(), s.getNombreUsuario(), s.getDepartamento(),s.getDescripcion(), s.getTipoProblema(), s.getPrioridad(),s.getFechaRegistro(), s.getEstado()});
     }
 }

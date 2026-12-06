@@ -27,8 +27,14 @@ public class Datos {
     }
 
     //getters y setters
+    
+    //devuelve todo el arreglo
     public Solicitud[] getSoli() {
         return soli;
+    }
+    
+    public Solicitud getSoli(int n){
+        return soli[n];
     }
 
     public void setSoli(Solicitud[] soli) {
