@@ -245,16 +245,12 @@ public class FormRegSoli extends javax.swing.JFrame {
                 return;
             }
 
-            String folioTxt = jTFFolio.getText().trim();
-            String nombre = jTFNomUsu.getText().trim();
-            String desc = jTFDescProb.getText().trim();
-            String fecha = jTFFechaReg.getText().trim();
+            String folioTxt = jTFFolio.getText();
+            String nombre = jTFNomUsu.getText();
+            String desc = jTFDescProb.getText();
+            String fecha = jTFFechaReg.getText();
 
-            if (folioTxt.isEmpty() || nombre.isEmpty() || desc.isEmpty()
-                    || fecha.isEmpty()
-                    || jCBDepar.getSelectedIndex() == 0
-                    || jCBTipProb.getSelectedIndex() == 0
-                    || jCBPriori.getSelectedIndex() == 0) {
+            if (folioTxt.isEmpty() || nombre.isEmpty() || desc.isEmpty() || fecha.isEmpty() || jCBDepar.getSelectedIndex() == 0 || jCBTipProb.getSelectedIndex() == 0|| jCBPriori.getSelectedIndex() == 0) {
                 JOptionPane.showMessageDialog(this, "Complete todos los campos.");
                 return;
             }
@@ -269,11 +265,7 @@ public class FormRegSoli extends javax.swing.JFrame {
                 return;
             }
 
-            Solicitud s = new Solicitud(folio, nombre,
-                    (String) jCBDepar.getSelectedItem(), desc,
-                    (String) jCBTipProb.getSelectedItem(),
-                    (String) jCBPriori.getSelectedItem(),
-                    fecha);
+            Solicitud s = new Solicitud(folio, nombre, (String) jCBDepar.getSelectedItem(), desc, (String) jCBTipProb.getSelectedItem(),(String) jCBPriori.getSelectedItem(), fecha);
 
             datos.agregar(s);
             actualizarTab();
@@ -292,12 +284,13 @@ public class FormRegSoli extends javax.swing.JFrame {
     }//GEN-LAST:event_jButLimpActionPerformed
 
     private void actualizarTab() {
-        DefaultTableModel modelo = (DefaultTableModel) jTabSoli.getModel();
-        modelo.setRowCount(0); // borra las filas actuales
-        for (int i = 0; i < datos.getCont(); i++) {
-            Solicitud s = datos.getSolicitud(i);
-        }
+    DefaultTableModel modelo = (DefaultTableModel) jTabSoli.getModel();
+    modelo.setRowCount(0); // borra las filas actuales
+    for (int i = 0; i < datos.getCont(); i++) {
+        Solicitud s = datos.getSoli()[i];
+        modelo.addRow(new Object[]{s.getFolio(), s.getNombreUsuario(), s.getDepartamento(),s.getDescripcion(), s.getTipoProblema(), s.getPrioridad(),s.getFechaRegistro(), s.getEstado()});
     }
+}
 
     private void limpiarCamp() {
         jTFFolio.setText("");
