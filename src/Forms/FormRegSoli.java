@@ -20,12 +20,15 @@ public class FormRegSoli extends javax.swing.JFrame {
     /**
      * Creates new form FormRegSoli
      */
-    
     //atributos
     private Datos datos;
-    
+    DefaultTableModel modelo; 
+        
+
     public FormRegSoli() {
         initComponents();
+        datos = new Datos();
+        modelo = (DefaultTableModel) jTabSoli.getModel();
         setLocationRelativeTo(null);
         actualizarTab();
     }
@@ -240,38 +243,36 @@ public class FormRegSoli extends javax.swing.JFrame {
 
     private void jButRegisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButRegisActionPerformed
         try {
-            if (datos.lleno()) {
-                JOptionPane.showMessageDialog(this, "El arreglo está lleno (máximo 15 solicitudes).");
-                return;
-            }
-
-            String folioTxt = jTFFolio.getText();
+            //variables
+            int folio = Integer.parseInt(jTFFolio.getText());
             String nombre = jTFNomUsu.getText();
             String desc = jTFDescProb.getText();
             String fecha = jTFFechaReg.getText();
 
-            if (folioTxt.isEmpty() || nombre.isEmpty() || desc.isEmpty() || fecha.isEmpty() || jCBDepar.getSelectedIndex() == 0 || jCBTipProb.getSelectedIndex() == 0|| jCBPriori.getSelectedIndex() == 0) {
-                JOptionPane.showMessageDialog(this, "Complete todos los campos.");
+            //validaciones
+            if (datos.lleno()) {
+                JOptionPane.showMessageDialog(this, "El arreglo está lleno (solo acepta un máximo 15 solicitudes)!!");
                 return;
-            }
-
-            int folio = Integer.parseInt(folioTxt);
-            if (folio <= 0) {
-                JOptionPane.showMessageDialog(this, "El folio debe ser un número mayor a 0.");
+            }else if (folio <= 0) {
+                JOptionPane.showMessageDialog(rootPane, "El folio debe de ser mayor a 0!!");
                 return;
-            }
-            if (datos.folioExis(folio)) {
-                JOptionPane.showMessageDialog(this, "Ya existe una solicitud con ese folio.");
+            }  else if (datos.folioExis(folio)) {
+                JOptionPane.showMessageDialog(this, "Ya existe una solicitud con ese folio!!");
                 return;
-            }
-
-            Solicitud s = new Solicitud(folio, nombre, (String) jCBDepar.getSelectedItem(), desc, (String) jCBTipProb.getSelectedItem(),(String) jCBPriori.getSelectedItem(), fecha);
-
-            datos.agregar(s);
-            actualizarTab();
-            limpiarCamp();
-            JOptionPane.showMessageDialog(this, "Solicitud registrada correctamente.");
-
+            } else if (nombre.equals("") || desc.equals("") || fecha.equals("") || jCBDepar.getSelectedIndex() == 0 || jCBTipProb.getSelectedIndex() == 0 || jCBPriori.getSelectedIndex() == 0) {
+                JOptionPane.showMessageDialog(this, "Complete todos los campos!!");
+                return;
+            } else {
+                //guarda la solicitud en un objeto solicitud
+                Solicitud soli = new Solicitud(folio, nombre, jCBDepar.getSelectedItem() + "", desc, jCBTipProb.getSelectedItem() + "", jCBPriori.getSelectedItem() + "", fecha);
+                //la agrega en el arreglo
+                datos.agregar(soli);
+                actualizarTab();
+                limpiarCamp();
+                JOptionPane.showMessageDialog(this, "Solicitud registrada con éxito!!!");
+                 
+           }
+            //excepciones
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(this, "El folio debe ser un número entero.");
         } catch (Exception e) {
@@ -284,23 +285,22 @@ public class FormRegSoli extends javax.swing.JFrame {
     }//GEN-LAST:event_jButLimpActionPerformed
 
     private void actualizarTab() {
-    DefaultTableModel modelo = (DefaultTableModel) jTabSoli.getModel();
-    modelo.setRowCount(0); // borra las filas actuales
-    for (int i = 0; i < datos.getCont(); i++) {
-        Solicitud s = datos.getSoli(i);
-        modelo.addRow(new Object[]{s.getFolio(), s.getNombreUsuario(), s.getDepartamento(),s.getDescripcion(), s.getTipoProblema(), s.getPrioridad(),s.getFechaRegistro(), s.getEstado()});
+        modelo.setRowCount(0); // borra las filas actuales
+        for (int i = 0; i < datos.getCont(); i++) {
+            Solicitud s = datos.getSoli(i);
+            this.modelo.addRow(new Object[]{s.getFolio(), s.getNombreUsuario(), s.getDepartamento(), s.getDescripcion(), s.getTipoProblema(), s.getPrioridad(), s.getFechaRegistro(), s.getEstado()});
+        }
     }
-}
 
     private void limpiarCamp() {
-        jTFFolio.setText("");
-        jTFNomUsu.setText("");
-        jTFDescProb.setText("");
-        jTFFechaReg.setText("");
-        jCBDepar.setSelectedIndex(0);
-        jCBTipProb.setSelectedIndex(0);
-        jCBPriori.setSelectedIndex(0);
-        jTFFolio.requestFocus();
+        this.jTFFolio.setText("");
+        this.jTFNomUsu.setText("");
+        this.jTFDescProb.setText("");
+        this.jTFFechaReg.setText("");
+        this.jCBDepar.setSelectedIndex(0);
+        this.jCBTipProb.setSelectedIndex(0);
+        this.jCBPriori.setSelectedIndex(0);
+        this.modelo.setRowCount(0);
     }
 
     /**
