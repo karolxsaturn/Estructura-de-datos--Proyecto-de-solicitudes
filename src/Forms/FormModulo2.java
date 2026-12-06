@@ -6,6 +6,7 @@ package Forms;
 
 import Classes.Datos;
 import Classes.Solicitud;
+import Classes.DatosPrueba;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
@@ -16,18 +17,22 @@ import javax.swing.table.DefaultTableModel;
 public class FormModulo2 extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormModulo2.class.getName());
-
     /**
      * Creates new form FormRegSoli
      */
-    
     //atributos
     private Datos datos;
-    
+    private DatosPrueba prueba;
+
     public FormModulo2() {
         initComponents();
         setLocationRelativeTo(null);
-        
+        this.prueba = new DatosPrueba();
+    }
+
+    public void setDatos(Datos datos) {
+        this.datos = datos;
+        actualizar();
     }
 
     /**
@@ -71,7 +76,7 @@ public class FormModulo2 extends javax.swing.JFrame {
         ));
         jScrollPane2.setViewportView(jTable1);
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jPanel1.setBackground(new java.awt.Color(138, 41, 62));
 
@@ -144,6 +149,7 @@ public class FormModulo2 extends javax.swing.JFrame {
         jScrollPane3.setViewportView(jTabPendiente);
 
         jButAleatorio.setText("Aleatorio");
+        jButAleatorio.addActionListener(this::jButAleatorioActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -231,16 +237,86 @@ public class FormModulo2 extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButConsuSigActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButConsuSigActionPerformed
-        
+        Solicitud s = datos.getCola().siguiente();
+        if (s == null) {
+            JOptionPane.showMessageDialog(this, "La cola está vacía.");
+        } else {
+            JOptionPane.showMessageDialog(this, "Sigue el folio " + s.getFolio() + " de "
+                    + s.getNombreUsuario() + " (prioridad " + s.getPrioridad() + ").");
+        }
     }//GEN-LAST:event_jButConsuSigActionPerformed
 
     private void jButInsertarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButInsertarActionPerformed
-        
+        try {
+            int folio = Integer.parseInt(jTFFolio.getText());
+            Solicitud s = datos.buscar(folio);
+
+            if (s == null) {
+                JOptionPane.showMessageDialog(this, "No existe una solicitud con ese folio.");
+            } else if (!s.getEstado().equals("Pendiente")) {
+                JOptionPane.showMessageDialog(this, "Esa solicitud no está pendiente (estado: " + s.getEstado() + ").");
+            } else if (datos.getCola().contiene(folio)) {
+                JOptionPane.showMessageDialog(this, "Esa solicitud ya está en la cola.");
+            } else {
+                datos.getCola().insertar(s);
+                jTFFolio.setText("");
+                actualizar();
+            }
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "El folio debe ser un número entero.");
+        }
     }//GEN-LAST:event_jButInsertarActionPerformed
 
     private void jButAtenderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAtenderActionPerformed
-    
+        if (datos.getCola().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "La cola está vacía.");
+        } else {
+            Solicitud s = datos.atender();
+            actualizar();
+            JOptionPane.showMessageDialog(this, "Se atiende el folio " + s.getFolio()
+                    + " (prioridad " + s.getPrioridad() + ").");
+        }
     }//GEN-LAST:event_jButAtenderActionPerformed
+
+    private void jButAleatorioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatorioActionPerformed
+        Solicitud s = prueba.pendienteAlAzar(datos);
+        if (s == null) {
+            JOptionPane.showMessageDialog(this, "No hay solicitudes pendientes por insertar. Registra más en el módulo 1.");
+        } else {
+            datos.getCola().insertar(s);
+            actualizar();
+        }
+    }//GEN-LAST:event_jButAleatorioActionPerformed
+
+    private void actualizar() {
+        actualizarCola();
+        actualizarPendientes();
+    }
+
+    private void actualizarCola() {
+        int n = datos.getCola().length();
+        for (int c = 0; c < jTabCola.getColumnCount(); c++) {
+            if (c < n) {
+                Solicitud s = datos.getCola().get(n - 1 - c);
+                jTabCola.setValueAt(s.getFolio() + "-" + s.getPrioridad().charAt(0), 0, c);
+            } else {
+                jTabCola.setValueAt(null, 0, c);
+            }
+        }
+    }
+
+    private void actualizarPendientes() {
+        DefaultTableModel modelo = (DefaultTableModel) jTabPendiente.getModel();
+        modelo.setRowCount(0);
+        String filtro = (String) jCBPriori.getSelectedItem();
+        for (int i = 0; i < datos.getCola().length(); i++) {
+            Solicitud s = datos.getCola().get(i);
+            if (jCBPriori.getSelectedIndex() <= 1 || s.getPrioridad().equals(filtro)) {
+                modelo.addRow(new Object[]{s.getFolio(), s.getNombreUsuario(), s.getDepartamento(),
+                    s.getDescripcion(), s.getTipoProblema(), s.getPrioridad(), s.getEstado()});
+            }
+        }
+    }
 
     /**
      * @param args the command line arguments
