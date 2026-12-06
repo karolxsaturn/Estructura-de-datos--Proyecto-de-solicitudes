@@ -81,4 +81,11 @@ public class DatosPrueba {
         }
         return null;
     }
+
+    private String[] soluciones = {"Se reinició el equipo", "Se reinstaló el software",
+        "Se cambió el cable de red", "Se reemplazó la pieza dañada", "Se actualizó el controlador"};
+
+    public String solucionAlAzar() {
+        return elegir(soluciones);
+    }
 }

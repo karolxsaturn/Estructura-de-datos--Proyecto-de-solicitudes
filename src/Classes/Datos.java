@@ -8,11 +8,11 @@ package Classes;
  *
  * @author erick
  */
-
 public class Datos {
+
     //constante
     public static final int tot = 15;
-    
+
     //atributos
     private Solicitud[] soli;
     private int cont;
@@ -20,13 +20,16 @@ public class Datos {
     private Stack<String> historial;
     //cola de pendientes
     private colaPrioridad fila;
+    //lista de pendientes
+    private LinkedList resueltas;
 
     //constructor
     public Datos() {
         soli = new Solicitud[tot];
         cont = 0;
-        historial = new Stack<>(3*tot);//se multiplica por tres porque se pueden generar 3 operaciones
+        historial = new Stack<>(3 * tot);//se multiplica por tres porque se pueden generar 3 operaciones
         fila = new colaPrioridad();
+        resueltas = new LinkedList();
     }
 
     //getters y setters
@@ -34,8 +37,8 @@ public class Datos {
     public Solicitud[] getSoli() {
         return soli;
     }
-    
-    public Solicitud getSoli(int n){
+
+    public Solicitud getSoli(int n) {
         return soli[n];
     }
 
@@ -49,8 +52,8 @@ public class Datos {
 
     public void setCont(int cont) {
         this.cont = cont;
-    }   
-    
+    }
+
     public Stack<String> getHistorial() {
         return historial;
     }
@@ -66,13 +69,28 @@ public class Datos {
     public void setCola(colaPrioridad fila) {
         this.fila = fila;
     }
-    
-    
+
+    public colaPrioridad getFila() {
+        return fila;
+    }
+
+    public void setFila(colaPrioridad fila) {
+        this.fila = fila;
+    }
+
+    public LinkedList getResueltas() {
+        return resueltas;
+    }
+
+    public void setResueltas(LinkedList resueltas) {
+        this.resueltas = resueltas;
+    }
+
     //verifica si el arreglo ya no tiene espacio
     public boolean lleno() {
         return cont == tot;
     }
-    
+
     //valida si ya hay una solicitud con ese folio recorre las posiciones ocupadas
     public boolean folioExis(int folio) {
         for (int i = 0; i < cont; i++) {
@@ -92,7 +110,8 @@ public class Datos {
         cont++;
         return true;
     }
-     //devuelve la solicitud con ese folio o null si no existe
+    //devuelve la solicitud con ese folio o null si no existe
+
     public Solicitud buscar(int folio) {
         for (int i = 0; i < cont; i++) {
             if (soli[i].getFolio() == folio) {
@@ -106,10 +125,22 @@ public class Datos {
     public Solicitud atender() {
         Solicitud s = fila.atender();
         if (s != null) {
-            s.setEstado("En atención");
+            s.setEstado("Por atender");
             historial.push("Inicio atención folio " + s.getFolio());
         }
         return s;
+    }
+
+    public void iniciarAtencion(Solicitud s) {
+        s.setEstado("En atención");
+        historial.push("Inicio atención folio " + s.getFolio());
+    }
+
+    public void resolver(Solicitud s, String solucion) {
+        s.setEstado("Resuelta");
+        s.setSolucion(solucion);
+        resueltas.rightInsert(s);
+        historial.push("Resolución folio " + s.getFolio());
     }
 
 }
