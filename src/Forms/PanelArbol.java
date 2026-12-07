@@ -18,7 +18,7 @@ import javax.swing.JPanel;
 
 // esta clase dibuja en un panel el arbol binario
 public class PanelArbol extends JPanel {
-
+    //atirubutos
     private Tree<Integer> arbol;
     // folio que se pinta de amarillo
     private int resaltado = -1;   
