@@ -14,11 +14,11 @@ public class Grafo {
     public static final int MAX = 10;
 
     //atributos
-    private String[] nombres;   // nombre de cada vértice
-    private int[][] ady;        // matriz de adyacencia: 1 = hay conexión, 0 = no hay
-    private int n;              // cantidad de vértices ocupados
+    private String[] nombres;   
+    private int[][] ady;        
+    private int n;              
 
-    // orden en que se visitaron los vértices en el último recorrido (DFS o BFS)
+    // orden en que se visitaron los vértices en el último recorrido ya sea DFS o BFS
     private int[] recorrido;
     private int numRec;
 
@@ -62,7 +62,7 @@ public class Grafo {
         return -1;
     }
 
-    //agrega un vértice; devuelve false si está lleno o si el nombre ya existe
+    //agrega un vértice devuelve false si está lleno o si el nombre ya existe
     public boolean agregarVertice(String nombre) {
         if (lleno() || buscarVertice(nombre) != -1) {
             return false;
@@ -72,7 +72,7 @@ public class Grafo {
         return true;
     }
 
-    //conecta dos vértices (no dirigido, se marca en los dos sentidos)
+    //conecta dos vértices 
     public boolean conectar(int i, int j) {
         if (i < 0 || j < 0 || i >= n || j >= n || i == j || existeArista(i, j)) {
             return false;
@@ -82,7 +82,7 @@ public class Grafo {
         return true;
     }
 
-    //recorrido en profundidad (recursivo)
+    //recorrido en profundidad recursivo
     public void dfs(int inicio) {
         boolean[] visitado = new boolean[MAX];
         numRec = 0;
@@ -108,7 +108,8 @@ public class Grafo {
     //hace el BFS y guarda el orden en 'salida'; devuelve cuántos vértices visitó
     private int bfsEn(int inicio, int[] salida) {
         boolean[] visitado = new boolean[MAX];
-        int[] cola = new int[MAX];   // cada vértice entra una sola vez, con MAX alcanza
+        // cada vértice entra una sola vez, con MAX alcanza
+        int[] cola = new int[MAX];   
         int frente = 0;
         int fin = 0;
         int cont = 0;
@@ -134,7 +135,6 @@ public class Grafo {
     }
 
     //dice si se puede llegar de origen a destino pasando por otros vértices
-    //(no cambia el último recorrido que se está mostrando)
     public boolean hayCamino(int origen, int destino) {
         int[] temp = new int[MAX];
         int cuantos = bfsEn(origen, temp);
@@ -146,7 +146,7 @@ public class Grafo {
         return false;
     }
 
-    //devuelve en qué lugar se visitó el vértice i (1, 2, 3...) o 0 si no se visitó
+    //devuelve en qué lugar se visitó el vértice i o 0 si no se visitó
     public int ordenDeVisita(int i) {
         for (int k = 0; k < numRec; k++) {
             if (recorrido[k] == i) {
@@ -161,7 +161,7 @@ public class Grafo {
         numRec = 0;
     }
 
-    //el último recorrido como texto: A -> B -> C
+    //el último recorrido como texto
     public String getRecorridoTexto() {
         String texto = "";
         for (int k = 0; k < numRec; k++) {
@@ -179,12 +179,18 @@ public class Grafo {
         for (int i = 0; i < equipos.length; i++) {
             agregarVertice(equipos[i]);
         }
-        conectar(0, 1); // Router - Servidor
-        conectar(0, 3); // Router - Contabilidad
-        conectar(1, 2); // Servidor - Sistemas
-        conectar(1, 4); // Servidor - Almacén
-        conectar(2, 5); // Sistemas - PC-Sistemas
-        conectar(3, 4); // Contabilidad - Almacén
+        // Router - Servidor
+        conectar(0, 1); 
+        // Router - Contabilidad
+        conectar(0, 3); 
+        // Servidor - Sistemas
+        conectar(1, 2); 
+        // Servidor - Almacén
+        conectar(1, 4); 
+        // Sistemas - PC-Sistemas
+        conectar(2, 5); 
+        // Contabilidad - Almacén
+        conectar(3, 4); 
         // Impresora queda sin conexiones para probar "no hay conexión"
     }
 }
