@@ -22,6 +22,7 @@ public class FormModulo7 extends javax.swing.JFrame {
     /**
      * Creates new form FormModulo1
      */
+    
     //atributos
     private Datos datos;
     private PanelGrafo panelDibujo;
@@ -32,24 +33,25 @@ public class FormModulo7 extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
 
-        // se mete el panel de dibujo dentro de jPanGrafo (así no se toca initComponents)
+        //metemos el panel de dibujo dentro de jPanGrafo
         jPanGrafo.setPreferredSize(new java.awt.Dimension(469, 315));
         jPanGrafo.setLayout(new java.awt.BorderLayout());
         panelDibujo = new PanelGrafo();
         jPanGrafo.add(panelDibujo, java.awt.BorderLayout.CENTER);
 
-        // evita que los combos cambien de tamaño al agregar nombres
+        
         jCBOrigen.setPrototypeDisplayValue("Seleccione Aquí");
         jCBDestino.setPrototypeDisplayValue("Seleccione Aquí");
     }
 
     public void setDatos(Datos datos) {
         this.datos = datos;
+        //le pasamos el grafo al panel para que lo dibuje
         panelDibujo.setGrafo(datos.getGrafo());
         actualizarCombos();
     }
 
-    // vuelve a llenar los dos combos con los vértices y redibuja el grafo
+    //vuelve a llenar los combos con los vertices y redibuja el grafo
     private void actualizarCombos() {
         Grafo g = datos.getGrafo();
         jCBOrigen.removeAllItems();
@@ -303,7 +305,8 @@ public class FormModulo7 extends javax.swing.JFrame {
     private void jButConectActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButConectActionPerformed
         try {
             Grafo g = datos.getGrafo();
-            int o = jCBOrigen.getSelectedIndex() - 1;    // el índice 0 es "Seleccione Aquí"
+            // -1 significa que no escogio nada
+            int o = jCBOrigen.getSelectedIndex() - 1;  
             int d = jCBDestino.getSelectedIndex() - 1;
 
             if (o < 0 || d < 0) {
@@ -356,6 +359,7 @@ public class FormModulo7 extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(this, "Seleccione en Origen el equipo donde inicia el recorrido!!");
             } else {
                 g.dfs(o);
+                // mostramos el orden de visita y repintamos para marcar los visitados
                 jTAResRec.setText("DFS desde " + g.getNombre(o) + ":\n" + g.getRecorridoTexto());
                 panelDibujo.repaint();
             }
@@ -399,6 +403,8 @@ public class FormModulo7 extends javax.swing.JFrame {
             return;
         }
         String nombre = prueba.equipoAlAzar(g);
+        
+        // null si ya se usaron todos
         if (nombre == null) {
             JOptionPane.showMessageDialog(this, "Ya se usaron todos los nombres de prueba!!");
         } else {
