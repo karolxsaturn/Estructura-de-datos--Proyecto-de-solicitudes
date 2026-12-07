@@ -38,6 +38,7 @@ public class FormModulo6 extends javax.swing.JFrame {
         jPanArbol.add(panArb, java.awt.BorderLayout.CENTER);
     }
 
+    //este metodo se manda a llamar los datos desde antes, ya que los tiene cargados
     public void setDatos(Datos datos) {
         this.datos = datos;
         actualizar();
@@ -233,18 +234,22 @@ public class FormModulo6 extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButInordenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButInordenActionPerformed
+        //manda a llamar el metodo recorrer con el parametro con el nombre del tipo de orden que selecciono el usuario
         recorrer("Inorden");
     }//GEN-LAST:event_jButInordenActionPerformed
 
     private void jButPreordenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButPreordenActionPerformed
+        //manda a llamar el metodo recorrer con el parametro con el nombre del tipo de orden que selecciono el usuario
         recorrer("Preorden");
     }//GEN-LAST:event_jButPreordenActionPerformed
 
     private void jButPostordenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButPostordenActionPerformed
+        //manda a llamar el metodo recorrer con el parametro con el nombre del tipo de orden que selecciono el usuario
         recorrer("Postorden");
     }//GEN-LAST:event_jButPostordenActionPerformed
 
     private void jButBusFolioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButBusFolioActionPerformed
+        //inicia la busqueda del folio
         Tree<Integer> arbol = datos.getIndice();
         if (arbol.isEmpty()) {
             JOptionPane.showMessageDialog(this, "El árbol está vacío.");
@@ -253,18 +258,17 @@ public class FormModulo6 extends javax.swing.JFrame {
         try {
             int folio = Integer.parseInt(jTFFolio.getText());
             NodeBT nodo = arbol.BinarySearch(folio);
+            //si no exixte se quita el relatado anterior y se avisa al usuario
             if (nodo == null) {
                 panArb.setResaltado(-1);
                 panArb.repaint();
                 JOptionPane.showMessageDialog(this, "No se encontró el folio " + folio + ".");
             } else {
+                //se busca la solicitus completa para mostrar sus detalles
                 Solicitud s = datos.buscar(folio);
                 panArb.setResaltado(folio);
                 panArb.repaint();
-                JOptionPane.showMessageDialog(this, "Folio encontrado: " + folio
-                        + "\nUsuario: " + s.getNombreUsuario()
-                        + "\nTipo: " + s.getTipoProblema()
-                        + "\nEstado: " + s.getEstado());
+                JOptionPane.showMessageDialog(this, "Folio encontrado: " + folio +"\nUsuario: " + s.getNombreUsuario()+ "\nTipo: " + s.getTipoProblema()+ "\nEstado: " + s.getEstado());
             }
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(this, "El folio debe ser un número entero.");
@@ -272,6 +276,7 @@ public class FormModulo6 extends javax.swing.JFrame {
     }//GEN-LAST:event_jButBusFolioActionPerformed
 
     private void jButAleatorioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatorioActionPerformed
+        //llego al limite de 15 solicitudes
         if (datos.lleno()) {
             JOptionPane.showMessageDialog(this, "El arreglo está lleno (solo acepta un máximo 15 solicitudes)!!");
             return;
@@ -284,6 +289,7 @@ public class FormModulo6 extends javax.swing.JFrame {
         panArb.repaint();
     }//GEN-LAST:event_jButAleatorioActionPerformed
 
+    //sincroniza el dibujo del arbol y el texto de estadisticas con el estado actual
     private void actualizar() {
         panArb.setArbol(datos.getIndice());
         panArb.setResaltado(-1);
@@ -291,6 +297,7 @@ public class FormModulo6 extends javax.swing.JFrame {
         mostrarEstadisticas();
     }
 
+    //arma un resulen de los totales, estados y tipos de problema
     private void mostrarEstadisticas() {
         Tree<Integer> arbol = datos.getIndice();
         NodeBT raiz = arbol.getRoot();
@@ -298,6 +305,7 @@ public class FormModulo6 extends javax.swing.JFrame {
         jTAEstadis.setText("Total registradas: " + arbol.countNodes(raiz, 0) + "\nPendientes: " + pendientes + "\nEn atención: " + datos.contarEstado(raiz, "En atención") + "\nResueltas: " + datos.contarEstado(raiz, "Resuelta") + "\nPor tipo de problema:\n" + "   Hardware: " + datos.contarTipo(raiz, "Hardware") + "\n" + "   Software: " + datos.contarTipo(raiz, "Software") + "\n" + "   Red: " + datos.contarTipo(raiz, "Red") + "\n" + "   Otro: " + datos.contarTipo(raiz, "Otro"));
     }
 
+    //imprime el recorrido elegido
     private void recorrer(String tipo) {
         Tree<Integer> arbol = datos.getIndice();
         if (arbol.isEmpty()) {

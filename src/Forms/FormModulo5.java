@@ -31,6 +31,7 @@ public class FormModulo5 extends javax.swing.JFrame {
         this.modelo = this.modelo = (DefaultTableModel) jTabResults.getModel();
     }
 
+    //son los datos pasados desde formularios anteriores
     public void setDatos(Datos datos) {
         this.datos = datos;
         mostrarTodos();
@@ -228,7 +229,7 @@ public class FormModulo5 extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
-        //limpia los campos de texto
+        //limpia los campos de texto y reinicia los combobox
         jTFBuscar.setText("");
         jCBCriterioBus.setSelectedIndex(0);
         jCBMetodo.setSelectedIndex(0);
@@ -237,13 +238,16 @@ public class FormModulo5 extends javax.swing.JFrame {
     }//GEN-LAST:event_jButLimpiarActionPerformed
 
     private void jButBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButBuscarActionPerformed
+        //se valida que haya datos cargados
         if (datos == null || datos.getCont() == 0) {
             JOptionPane.showMessageDialog(this, "No hay solicitudes registradas.");
             return;
         }
+        //variables
         String crit = jCBCriterioBus.getSelectedItem() + "";
         String metodo = jCBMetodo.getSelectedItem() + "";
         String datoTexto = jTFBuscar.getText();
+        //revisamos que el usuario haya eligido criterio, metodo y haya escrito algo
         if (crit.equals("Seleccione Aquí")) {
             JOptionPane.showMessageDialog(this, "Seleccione un criterio de búsqueda.");
             return;
@@ -256,12 +260,13 @@ public class FormModulo5 extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Escriba el dato a buscar.");
             return;
         }
+        //la busqueda binaria necesita datos ordenados numericamente por folio
         if (metodo.equals("Binaria") && !crit.equals("Folio")) {
             JOptionPane.showMessageDialog(this, "La búsqueda binaria solo aplica al folio.");
             return;
         }
 
-        // el folio se convierte una sola vez, con control de excepción
+        //el folio se convierte una sola vez, con control de excepción
         int folioBuscado = 0;
         if (crit.equals("Folio")) {
             try {
@@ -272,10 +277,12 @@ public class FormModulo5 extends javax.swing.JFrame {
             }
         }
 
+        //se limpian los resultados anteriores
         modelo.setRowCount(0);
         int n = datos.getCont();
         int encntr = 0;
 
+        //revisa uno por uno todo el arreglo hasta encontrar coincidencias
         if (metodo.equals("Secuencial")) {
             Solicitud[] arr = datos.getSoli();
             for (int i = 0; i < n; i++) {
@@ -296,8 +303,8 @@ public class FormModulo5 extends javax.swing.JFrame {
                     }
                 }
             }
+            //hacemos copia y ordenamos por folio para poder partir el rango a la mitad
         } else if (metodo.equals("Binaria")) {
-            // la búsqueda binaria necesita el arreglo ordenado por folio
             Solicitud[] cop = copiar();
             shellSort(cop, "Folio");
             int izq = 0;
@@ -309,8 +316,10 @@ public class FormModulo5 extends javax.swing.JFrame {
                     encntr++;
                     break;
                 } else if (cop[medio].getFolio() < folioBuscado) {
+                    //busca por la mitad derecha
                     izq = medio + 1;
                 } else {
+                    //busca por la mitad izquierda
                     der = medio - 1;
                 }
             }
@@ -321,15 +330,18 @@ public class FormModulo5 extends javax.swing.JFrame {
     }//GEN-LAST:event_jButBuscarActionPerformed
 
     private void jButShellSortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButShellSortActionPerformed
+        //comprueba que haya datos
         if (datos == null || datos.getCont() == 0) {
             JOptionPane.showMessageDialog(this, "No hay solicitudes registradas.");
             return;
         }
+        //pide que seleccione correctamente
         String crit = jCBOrdenar.getSelectedItem() + "";
         if (crit.equals("Seleccione Aquí")) {
             JOptionPane.showMessageDialog(this, "Seleccione un criterio para ordenar.");
             return;
         }
+        //creamos una copia para no alterar el arreglo original
         Solicitud[] cop = copiar();
         shellSort(cop, crit);
         mostrar(cop);
@@ -350,6 +362,7 @@ public class FormModulo5 extends javax.swing.JFrame {
         mostrar(cop);
     }
 
+    //version recursiva de QuickSort por si se llega a ocupar con rangos izq y der
     private void quickSort(Solicitud[] cop, int izq, int der, String crit) {
         int i = izq;
         int j = der;
@@ -378,6 +391,7 @@ public class FormModulo5 extends javax.swing.JFrame {
     }//GEN-LAST:event_jButQuickSortActionPerformed
 
     private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed
+        //muestra todas las solicitudes registradas
         this.mostrarTodos();
     }//GEN-LAST:event_jButAleatoriosActionPerformed
     //aqui recorreremos las solicitudes guardadas en datos para agregarlas mediante el modelo
@@ -385,6 +399,7 @@ public class FormModulo5 extends javax.swing.JFrame {
         modelo.addRow(new Object[]{s.getFolio(), s.getNombreUsuario(), s.getDepartamento(), s.getDescripcion(), s.getTipoProblema(), s.getPrioridad(), s.getFechaRegistro(), s.getEstado()});
     }
 
+    //llena la tabla con las solicitudes actuales
     private void mostrarTodos() {
         if (datos == null) {
             return;
@@ -415,7 +430,7 @@ public class FormModulo5 extends javax.swing.JFrame {
         }
     }
 
-    // QuickSort no recursivo, una pila propia guarda los rangos pendientes
+    //QuickSort no recursivo una pila propia guarda los rangos pendientes
     private void quickSort(Solicitud[] cop, String crit) {
         Stack<Integer> pila = new Stack<>(2 * cop.length + 2);
         pila.push(0);
@@ -476,6 +491,8 @@ public class FormModulo5 extends javax.swing.JFrame {
         }
     }
 
+    //convierte la prioridad en un numero para poder compararla facilmente 
+    // 1 para alta, 2 para media y 3 para baja
     private int valorPrioridad(String p) {
         if (p.equals("Alta")) {
             return 1;
@@ -486,6 +503,7 @@ public class FormModulo5 extends javax.swing.JFrame {
         }
     }
 
+    //decide si a va despues de b segun el criterio elegido
     private boolean esMayor(Solicitud a, Solicitud b, String crit) {
         if (crit.equals("Folio")) {
             return a.getFolio() > b.getFolio();
