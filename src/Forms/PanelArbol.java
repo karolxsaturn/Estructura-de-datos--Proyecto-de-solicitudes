@@ -36,9 +36,11 @@ public class PanelArbol extends JPanel {
     //este es el metodo que se encarga de dibujar el arbol
     @Override
     protected void paintComponent(Graphics g) {
+        //coloca el color base y un color para las lineas
         super.paintComponent(g);
         g.setColor(Color.BLACK);
 
+        //verifica si el arbol esta vacio o nulo para solo dibujar que el arbol esta vacio
         if (arbol == null || arbol.isEmpty()) {
             g.drawString("Árbol vacío", 10, 25);
             return;
