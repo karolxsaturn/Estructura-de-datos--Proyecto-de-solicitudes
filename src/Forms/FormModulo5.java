@@ -6,6 +6,7 @@ package Forms;
 
 import Classes.Datos;
 import Classes.Solicitud;
+import Classes.Stack;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
@@ -255,31 +256,38 @@ public class FormModulo5 extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Escriba el dato a buscar.");
             return;
         }
+        if (metodo.equals("Binaria") && !crit.equals("Folio")) {
+            JOptionPane.showMessageDialog(this, "La búsqueda binaria solo aplica al folio.");
+            return;
+        }
+
+        // el folio se convierte una sola vez, con control de excepción
+        int folioBuscado = 0;
+        if (crit.equals("Folio")) {
+            try {
+                folioBuscado = Integer.parseInt(datoTexto);
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(this, "El folio debe ser un número entero.");
+                return;
+            }
+        }
+
         modelo.setRowCount(0);
-        Solicitud[] arr = datos.getSoli();
         int n = datos.getCont();
         int encntr = 0;
+
         if (metodo.equals("Secuencial")) {
-            int folioBuscado = 0;
-            if (crit.equals("Folio")) {
-                folioBuscado = Integer.parseInt(datoTexto);
-            }
+            Solicitud[] arr = datos.getSoli();
             for (int i = 0; i < n; i++) {
                 Solicitud s = arr[i];
                 if (s != null) {
                     boolean coincide = false;
                     if (crit.equals("Folio")) {
-                        if (s.getFolio() == folioBuscado) {
-                            coincide = true;
-                        }
+                        coincide = s.getFolio() == folioBuscado;
                     } else if (crit.equals("Nombre")) {
-                        if (s.getNombreUsuario().equals(datoTexto)) {
-                            coincide = true;
-                        }
+                        coincide = s.getNombreUsuario().equals(datoTexto);
                     } else if (crit.equals("Tipo de problema")) {
-                        if (s.getTipoProblema().equals(datoTexto)) {
-                            coincide = true;
-                        }
+                        coincide = s.getTipoProblema().equals(datoTexto);
                     }
 
                     if (coincide) {
@@ -288,64 +296,23 @@ public class FormModulo5 extends javax.swing.JFrame {
                     }
                 }
             }
-        } else if (metodo.equals("Binara")) {
-            Solicitud[] cop = new Solicitud[n];
-            for (int i = 0; i < n; i++) {
-                cop[i] = arr[i];
-            }
-            if (crit.equals("Folio")) {
-                int buscado = Integer.parseInt(datoTexto);
-                for (int i = 0; i < n - 1; i++) {
-                    for (int j = 0; j < n - 1 - i; j++) {
-                        if (cop[j].getFolio() > cop[j + 1].getFolio()) {
-                            Solicitud temp = cop[j];
-                            cop[j] = cop[j + 1];
-                            cop[j + 1] = temp;
-                        }
-                    }
+        } else if (metodo.equals("Binaria")) {
+            // la búsqueda binaria necesita el arreglo ordenado por folio
+            Solicitud[] cop = copiar();
+            shellSort(cop, "Folio");
+            int izq = 0;
+            int der = cop.length - 1;
+            while (izq <= der) {
+                int medio = (izq + der) / 2;
+                if (cop[medio].getFolio() == folioBuscado) {
+                    agregarFila(cop[medio]);
+                    encntr++;
+                    break;
+                } else if (cop[medio].getFolio() < folioBuscado) {
+                    izq = medio + 1;
+                } else {
+                    der = medio - 1;
                 }
-                int izq = 0;
-                int der = n - 1;
-                while (izq <= der) {
-                    int medio = (izq + der) / 2;
-                    if (cop[medio].getFolio() == buscado) {
-                        agregarFila(cop[medio]);
-                        encntr++;
-                        break;
-                    } else if (cop[medio].getFolio() < buscado) {
-                        izq = medio + 1;
-                    } else {
-                        der = medio - 1;
-                    }
-                }
-            } else if (crit.equals("Nombre")) {
-                for (int i = 0; i < n - 1; i++) {
-                    for (int j = 0; j < n - 1 - i; j++) {
-                        if (cop[j].getNombreUsuario().compareTo(cop[j + 1].getNombreUsuario()) > 0) {
-                            Solicitud temp = cop[j];
-                            cop[j] = cop[j + 1];
-                            cop[j + 1] = temp;
-                        }
-                    }
-                }
-                int izq = 0;
-                int der = n - 1;
-                while (izq <= der) {
-                    int medio = (izq + der) / 2;
-                    int cmp = cop[medio].getNombreUsuario().compareTo(datoTexto);
-                    if (cmp == 0) {
-                        agregarFila(cop[medio]);
-                        encntr++;
-                        break;
-                    } else if (cmp < 0) {
-                        izq = medio + 1;
-                    } else {
-                        der = medio - 1;
-                    }
-                }
-            } else {
-                JOptionPane.showMessageDialog(this, "Para búsqueda binaria use Folio o Nombre.");
-                return;
             }
         }
         if (encntr == 0) {
@@ -363,28 +330,9 @@ public class FormModulo5 extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Seleccione un criterio para ordenar.");
             return;
         }
-        int n = datos.getCont();
-        Solicitud[] arr = datos.getSoli();
-        Solicitud[] cop = new Solicitud[n];
-        for (int i = 0; i < n; i++) {
-            cop[i] = arr[i];
-        }
-        // Algoritmo Shell Sort
-        for (int salto = n / 2; salto > 0; salto = salto / 2) {
-            for (int i = salto; i < n; i++) {
-                Solicitud temp = cop[i];
-                int j = i;
-                while (j >= salto && esMayor(cop[j - salto], temp, crit)) {
-                    cop[j] = cop[j - salto];
-                    j = j - salto;
-                }
-                cop[j] = temp;
-            }
-        }
-        modelo.setRowCount(0);
-        for (int i = 0; i < n; i++) {
-            agregarFila(cop[i]);
-        }
+        Solicitud[] cop = copiar();
+        shellSort(cop, crit);
+        mostrar(cop);
     }//GEN-LAST:event_jButShellSortActionPerformed
 
     private void jButQuickSortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButQuickSortActionPerformed
@@ -392,26 +340,14 @@ public class FormModulo5 extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "No hay solicitudes registradas.");
             return;
         }
-
         String crit = jCBOrdenar.getSelectedItem() + "";
         if (crit.equals("Seleccione Aquí")) {
             JOptionPane.showMessageDialog(this, "Seleccione un criterio para ordenar.");
             return;
         }
-
-        int n = datos.getCont();
-        Solicitud[] arr = datos.getSoli();
-        Solicitud[] cop = new Solicitud[n];
-        for (int i = 0; i < n; i++) {
-            cop[i] = arr[i];
-        }
-
-        quickSort(cop, 0, n - 1, crit);
-
-        modelo.setRowCount(0);
-        for (int i = 0; i < n; i++) {
-            agregarFila(cop[i]);
-        }
+        Solicitud[] cop = copiar();
+        quickSort(cop, crit);
+        mostrar(cop);
     }
 
     private void quickSort(Solicitud[] cop, int izq, int der, String crit) {
@@ -460,6 +396,83 @@ public class FormModulo5 extends javax.swing.JFrame {
             if (arr[i] != null) {
                 agregarFila(arr[i]);
             }
+        }
+    }
+
+    //insercion con saltos que reducen a la mitad hasta llegar a 1
+    private void shellSort(Solicitud[] cop, String crit) {
+        int n = cop.length;
+        for (int salto = n / 2; salto > 0; salto = salto / 2) {
+            for (int i = salto; i < n; i++) {
+                Solicitud temp = cop[i];
+                int j = i;
+                while (j >= salto && esMayor(cop[j - salto], temp, crit)) {
+                    cop[j] = cop[j - salto];
+                    j = j - salto;
+                }
+                cop[j] = temp;
+            }
+        }
+    }
+
+    // QuickSort no recursivo, una pila propia guarda los rangos pendientes
+    private void quickSort(Solicitud[] cop, String crit) {
+        Stack<Integer> pila = new Stack<>(2 * cop.length + 2);
+        pila.push(0);
+        pila.push(cop.length - 1);
+
+        while (!pila.isEmpty()) {
+            //sale primero lo ultimo que se apilo
+            int der = pila.pop();
+            int izq = pila.pop();
+
+            int i = izq;
+            int j = der;
+            Solicitud piv = cop[(izq + der) / 2];
+            while (i <= j) {
+                while (esMayor(piv, cop[i], crit)) {
+                    i++;
+                }
+                while (esMayor(cop[j], piv, crit)) {
+                    j--;
+                }
+                if (i <= j) {
+                    Solicitud temp = cop[i];
+                    cop[i] = cop[j];
+                    cop[j] = temp;
+                    i++;
+                    j--;
+                }
+            }
+            //subrango izquierdo pendiente
+            if (izq < j) {
+                pila.push(izq);
+                pila.push(j);
+            }
+            //subrango derecho pendiente
+            if (i < der) {
+                pila.push(i);
+                pila.push(der);
+            }
+        }
+
+    }
+
+    //copia las solicitudes registradas para ordenar sin alterar el arreglo original
+    private Solicitud[] copiar() {
+        Solicitud[] arr = datos.getSoli();
+        Solicitud[] cop = new Solicitud[datos.getCont()];
+        for (int i = 0; i < cop.length; i++) {
+            cop[i] = arr[i];
+        }
+        return cop;
+    }
+
+    //muestra en la tabla un arreglo de solicitudes en el orden en que esta
+    private void mostrar(Solicitud[] cop) {
+        modelo.setRowCount(0);
+        for (int i = 0; i < cop.length; i++) {
+            agregarFila(cop[i]);
         }
     }
 
