@@ -57,7 +57,7 @@
                           <EmptySpace type="separate" max="-2" attributes="0"/>
                           <Component id="jButLimpiar" min="-2" max="-2" attributes="0"/>
                           <EmptySpace type="separate" max="-2" attributes="0"/>
-                          <Component id="jButAleatorios" min="-2" max="-2" attributes="0"/>
+                          <Component id="jButAleatorios" min="-2" pref="106" max="-2" attributes="0"/>
                       </Group>
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace min="-2" pref="63" max="-2" attributes="0"/>
@@ -245,26 +245,41 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Buscar"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButBuscarActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="jButShellSort">
           <Properties>
             <Property name="text" type="java.lang.String" value="Shell Sort"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButShellSortActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="jButQuickSort">
           <Properties>
             <Property name="text" type="java.lang.String" value="Quick Sort"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButQuickSortActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="jButAleatorios">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Aleatorio"/>
+            <Property name="text" type="java.lang.String" value="Mostrar Todos"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButAleatoriosActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="jButLimpiar">
           <Properties>
             <Property name="text" type="java.lang.String" value="Limpiar"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButLimpiarActionPerformed"/>
+          </Events>
         </Component>
         <Container class="javax.swing.JScrollPane" name="jScrollPane1">
           <AuxValues>
