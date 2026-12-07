@@ -190,7 +190,7 @@ public class FormModulo3 extends javax.swing.JFrame {
 
         jLabel8.setFont(new java.awt.Font("Segoe Print", 1, 14)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel8.setText("Seleccione una colicitud de la tabla, inicie la atención, indique la actividad y resuelvala.");
+        jLabel8.setText("Seleccione una solicitud de la tabla, inicie la atención, indique la actividad y resuelvala.");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
