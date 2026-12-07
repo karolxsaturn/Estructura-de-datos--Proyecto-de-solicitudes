@@ -160,7 +160,9 @@ public class FormMenu extends javax.swing.JFrame {
                     break;
 
                 case "Historial de operaciones":
-
+                    FormModulo4 historial = new FormModulo4();
+                    historial.setDatos(datos);
+                    historial.setVisible(true);
                     this.jCBOpciones.setSelectedIndex(0);
                     break;
 
@@ -185,7 +187,7 @@ public class FormMenu extends javax.swing.JFrame {
             }
 
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(rootPane, "Algo salio mal, intenta mas tarde");
+            JOptionPane.showMessageDialog(rootPane, "Algo salio mal, intenta mas tarde"+e.getMessage());
         }
     }//GEN-LAST:event_jButAbrirActionPerformed
 
