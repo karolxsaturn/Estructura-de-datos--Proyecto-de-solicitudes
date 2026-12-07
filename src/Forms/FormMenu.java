@@ -166,7 +166,7 @@ public class FormMenu extends javax.swing.JFrame {
                     historial.setVisible(true);
                     this.jCBOpciones.setSelectedIndex(0);
                     break;
-                    
+
                 case "Consulta, búsqueda y ordenamiento":
                     FormModulo5 consulta = new FormModulo5();
                     consulta.setDatos(datos);
@@ -175,7 +175,9 @@ public class FormMenu extends javax.swing.JFrame {
                     break;
 
                 case "Índice de solicitudes y estadísticas":
-
+                    FormModulo6 indice = new FormModulo6();
+                    indice.setDatos(datos);
+                    indice.setVisible(true);
                     this.jCBOpciones.setSelectedIndex(0);
                     break;
 
