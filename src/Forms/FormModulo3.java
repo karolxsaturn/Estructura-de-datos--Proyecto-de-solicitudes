@@ -38,6 +38,7 @@ public class FormModulo3 extends javax.swing.JFrame {
         this.pos = -1;
     }
 
+    // el menu lo llama al abrir el form para compartir los datos
     public void setDatos(Datos datos) {
         this.datos = datos;
         actualizar();
@@ -298,6 +299,7 @@ public class FormModulo3 extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Seleccione una solicitud de la tabla.");
             return;
         }
+        // buscamos la solicitud por el folio que esta en la columna 0
         Solicitud s = datos.buscar((int) jTabPend.getValueAt(fila, 0));
         if (!s.getEstado().equals("Por atender")) {
             JOptionPane.showMessageDialog(this, "Esa solicitud ya está en atención.");
@@ -316,6 +318,7 @@ public class FormModulo3 extends javax.swing.JFrame {
         Solicitud s = datos.buscar((int) jTabPend.getValueAt(fila, 0));
         String texto = jTAActRealizada.getText();
 
+        // solo se puede resolver si ya la iniciaron y escribieron que se hizo
         if (!s.getEstado().equals("En atención")) {
             JOptionPane.showMessageDialog(this, "Primero debe iniciar la atención de esa solicitud.");
         } else if (texto.equals("")) {
@@ -323,6 +326,7 @@ public class FormModulo3 extends javax.swing.JFrame {
         } else {
             datos.resolver(s, texto);
             jTAActRealizada.setText("");
+            // la lista cambio, el recorrido empieza de nuevo
             actual = null;
             pos = -1;
             actualizar();
@@ -342,7 +346,8 @@ public class FormModulo3 extends javax.swing.JFrame {
             actual = actual.getLink();
             pos++;
         }
-
+        
+         // ya pasamos el ultimo nodo
         if (actual == null) {
             pos = -1;
             jTAActRealizada.setText("");
