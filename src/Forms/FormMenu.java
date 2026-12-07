@@ -56,7 +56,7 @@ public class FormMenu extends javax.swing.JFrame {
         jLabel2.setForeground(new java.awt.Color(0, 0, 0));
         jLabel2.setText("Escoja alguna opción");
 
-        jCBOpciones.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Registro de solicitudes", "Organización de solicitudes pendientes", "Historial de operaciones", "Consulta, búsqueda y ordenamiento", "Índice de solicitudes y estadísticas", "Mapa de conexiones de la institución" }));
+        jCBOpciones.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione aquí", "Registro de solicitudes", "Organización de solicitudes pendientes", "Atención y seguimiento", "Historial de operaciones", "Consulta, búsqueda y ordenamiento", "Índice de solicitudes y estadísticas", "Mapa de conexiones de la institución" }));
 
         jButAbrir.setText("Abrir");
         jButAbrir.addActionListener(this::jButAbrirActionPerformed);
