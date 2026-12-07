@@ -222,7 +222,6 @@ public class Stack<T> {
                 }
                 Aux.push(elem);
             }
-
             // regresar los elementos a la pila
             while (!Aux.isEmpty()) {
                 this.push(Aux.pop());
