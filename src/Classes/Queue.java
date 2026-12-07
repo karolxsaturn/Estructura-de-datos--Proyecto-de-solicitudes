@@ -11,7 +11,6 @@ import javax.swing.JOptionPane;
  * @author Karol
  */
 public class Queue<T> {
-
     //attributes 
     private int front;
     private int rear;

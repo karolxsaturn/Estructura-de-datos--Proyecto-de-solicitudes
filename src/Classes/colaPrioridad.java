@@ -9,7 +9,6 @@ package Classes;
  * @author Karol
  */
 public class colaPrioridad {
-
     //atributos
     private Queue<Solicitud> alta = new Queue<>(Datos.tot);
     private Queue<Solicitud> media = new Queue<>(Datos.tot);

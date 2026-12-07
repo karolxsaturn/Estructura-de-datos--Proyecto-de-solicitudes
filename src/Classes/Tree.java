@@ -13,7 +13,6 @@ import javax.swing.table.DefaultTableModel;
  * @param <T>
  */
 public class Tree<T> {
-
     //Atributes
     private NodeBT root;
 
