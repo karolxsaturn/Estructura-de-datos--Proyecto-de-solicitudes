@@ -136,7 +136,6 @@ public class Datos {
         return true;
     }
     //devuelve la solicitud con ese folio o null si no existe
-
     public Solicitud buscar(int folio) {
         for (int i = 0; i < cont; i++) {
             if (soli[i].getFolio() == folio) {
@@ -156,11 +155,13 @@ public class Datos {
         return s;
     }
 
+    //marca una solicitud en atencion y anota el movimiento en la pila
     public void iniciarAtencion(Solicitud s) {
         s.setEstado("En atención");
         historial.push("Inicio atención folio " + s.getFolio());
     }
 
+    //cierra la solicitud como resuelta, guarda como se arreglo y la manda resuelta y lo registra en el historial
     public void resolver(Solicitud s, String solucion) {
         s.setEstado("Resuelta");
         s.setSolucion(solucion);
