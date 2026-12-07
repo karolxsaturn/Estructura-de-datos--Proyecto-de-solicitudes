@@ -4,6 +4,8 @@
  */
 package Forms;
 
+import Classes.DatosPrueba;
+import Classes.Grafo;
 import Classes.Datos;
 import Classes.Solicitud;
 import javax.swing.JOptionPane;
@@ -20,13 +22,45 @@ public class FormModulo7 extends javax.swing.JFrame {
     /**
      * Creates new form FormModulo1
      */
-    
-    
-        
+    //atributos
+    private Datos datos;
+    private PanelGrafo panelDibujo;
+    private DatosPrueba prueba = new DatosPrueba();
 
     public FormModulo7() {
         initComponents();
-        
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setLocationRelativeTo(null);
+
+        // se mete el panel de dibujo dentro de jPanGrafo (así no se toca initComponents)
+        jPanGrafo.setPreferredSize(new java.awt.Dimension(469, 315));
+        jPanGrafo.setLayout(new java.awt.BorderLayout());
+        panelDibujo = new PanelGrafo();
+        jPanGrafo.add(panelDibujo, java.awt.BorderLayout.CENTER);
+
+        // evita que los combos cambien de tamaño al agregar nombres
+        jCBOrigen.setPrototypeDisplayValue("Seleccione Aquí");
+        jCBDestino.setPrototypeDisplayValue("Seleccione Aquí");
+    }
+
+    public void setDatos(Datos datos) {
+        this.datos = datos;
+        panelDibujo.setGrafo(datos.getGrafo());
+        actualizarCombos();
+    }
+
+    // vuelve a llenar los dos combos con los vértices y redibuja el grafo
+    private void actualizarCombos() {
+        Grafo g = datos.getGrafo();
+        jCBOrigen.removeAllItems();
+        jCBDestino.removeAllItems();
+        jCBOrigen.addItem("Seleccione Aquí");
+        jCBDestino.addItem("Seleccione Aquí");
+        for (int i = 0; i < g.getN(); i++) {
+            jCBOrigen.addItem(g.getNombre(i));
+            jCBDestino.addItem(g.getNombre(i));
+        }
+        panelDibujo.repaint();
     }
 
     /**
@@ -75,6 +109,7 @@ public class FormModulo7 extends javax.swing.JFrame {
         jLabel6.setText("Destino:");
 
         jButAgreVertice.setText("Agregar Vertice");
+        jButAgreVertice.addActionListener(this::jButAgreVerticeActionPerformed);
 
         jLabel7.setFont(new java.awt.Font("Segoe Print", 1, 14)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(0, 0, 0));
@@ -89,16 +124,22 @@ public class FormModulo7 extends javax.swing.JFrame {
         jCBDestino.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione Aquí" }));
 
         jButConect.setText("Conectar");
+        jButConect.addActionListener(this::jButConectActionPerformed);
 
         jButBusCone.setText("Buscar Conexión");
+        jButBusCone.addActionListener(this::jButBusConeActionPerformed);
 
         jButDFS.setText("DFS");
+        jButDFS.addActionListener(this::jButDFSActionPerformed);
 
         jButBFS.setText("BFS");
+        jButBFS.addActionListener(this::jButBFSActionPerformed);
 
         jButLimpiar.setText("Limpiar");
+        jButLimpiar.addActionListener(this::jButLimpiarActionPerformed);
 
         jButAleatorio.setText("Aleatorio");
+        jButAleatorio.addActionListener(this::jButAleatorioActionPerformed);
 
         jLabel9.setFont(new java.awt.Font("Segoe Print", 1, 14)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(0, 0, 0));
@@ -235,6 +276,135 @@ public class FormModulo7 extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jButAgreVerticeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAgreVerticeActionPerformed
+        try {
+            Grafo g = datos.getGrafo();
+            String nombre = jTFNomEquip.getText().trim();
+
+            if (nombre.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Escriba el nombre del equipo o departamento!!");
+            } else if (g.lleno()) {
+                JOptionPane.showMessageDialog(this, "El grafo está lleno (máximo 10 vértices)!!");
+            } else if (g.buscarVertice(nombre) != -1) {
+                JOptionPane.showMessageDialog(this, "Ya existe un vértice con ese nombre!!");
+            } else {
+                g.agregarVertice(nombre);
+                g.limpiarRecorrido();
+                jTFNomEquip.setText("");
+                actualizarCombos();
+                JOptionPane.showMessageDialog(this, "Vértice agregado con éxito!!");
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Ocurrió un error: " + e.getMessage());
+        }
+    }//GEN-LAST:event_jButAgreVerticeActionPerformed
+
+    private void jButConectActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButConectActionPerformed
+        try {
+            Grafo g = datos.getGrafo();
+            int o = jCBOrigen.getSelectedIndex() - 1;    // el índice 0 es "Seleccione Aquí"
+            int d = jCBDestino.getSelectedIndex() - 1;
+
+            if (o < 0 || d < 0) {
+                JOptionPane.showMessageDialog(this, "Seleccione el origen y el destino!!");
+            } else if (o == d) {
+                JOptionPane.showMessageDialog(this, "No se puede conectar un equipo consigo mismo!!");
+            } else if (g.existeArista(o, d)) {
+                JOptionPane.showMessageDialog(this, "Esa conexión ya existe!!");
+            } else {
+                g.conectar(o, d);
+                g.limpiarRecorrido();
+                panelDibujo.repaint();
+                JOptionPane.showMessageDialog(this, "Conexión establecida entre " + g.getNombre(o) + " y " + g.getNombre(d));
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Ocurrió un error: " + e.getMessage());
+        }
+    }//GEN-LAST:event_jButConectActionPerformed
+
+    private void jButBusConeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButBusConeActionPerformed
+        try {
+            Grafo g = datos.getGrafo();
+            int o = jCBOrigen.getSelectedIndex() - 1;
+            int d = jCBDestino.getSelectedIndex() - 1;
+
+            if (o < 0 || d < 0) {
+                JOptionPane.showMessageDialog(this, "Seleccione el origen y el destino!!");
+            } else if (o == d) {
+                JOptionPane.showMessageDialog(this, "Seleccione dos equipos distintos!!");
+            } else if (g.existeArista(o, d)) {
+                JOptionPane.showMessageDialog(this, "Sí hay conexión DIRECTA entre " + g.getNombre(o) + " y " + g.getNombre(d));
+            } else if (g.hayCamino(o, d)) {
+                JOptionPane.showMessageDialog(this, "No hay conexión directa, pero sí están conectados a través de otros equipos.");
+            } else {
+                JOptionPane.showMessageDialog(this, "No existe conexión entre " + g.getNombre(o) + " y " + g.getNombre(d));
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Ocurrió un error: " + e.getMessage());
+        }
+    }//GEN-LAST:event_jButBusConeActionPerformed
+
+    private void jButDFSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButDFSActionPerformed
+        try {
+            Grafo g = datos.getGrafo();
+            int o = jCBOrigen.getSelectedIndex() - 1;
+
+            if (g.getN() == 0) {
+                JOptionPane.showMessageDialog(this, "El grafo está vacío, agregue vértices!!");
+            } else if (o < 0) {
+                JOptionPane.showMessageDialog(this, "Seleccione en Origen el equipo donde inicia el recorrido!!");
+            } else {
+                g.dfs(o);
+                jTAResRec.setText("DFS desde " + g.getNombre(o) + ":\n" + g.getRecorridoTexto());
+                panelDibujo.repaint();
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Ocurrió un error: " + e.getMessage());
+        }
+    }//GEN-LAST:event_jButDFSActionPerformed
+
+    private void jButBFSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButBFSActionPerformed
+        try {
+            Grafo g = datos.getGrafo();
+            int o = jCBOrigen.getSelectedIndex() - 1;
+
+            if (g.getN() == 0) {
+                JOptionPane.showMessageDialog(this, "El grafo está vacío, agregue vértices!!");
+            } else if (o < 0) {
+                JOptionPane.showMessageDialog(this, "Seleccione en Origen el equipo donde inicia el recorrido!!");
+            } else {
+                g.bfs(o);
+                jTAResRec.setText("BFS desde " + g.getNombre(o) + ":\n" + g.getRecorridoTexto());
+                panelDibujo.repaint();
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Ocurrió un error: " + e.getMessage());
+        }
+    }//GEN-LAST:event_jButBFSActionPerformed
+
+    private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
+        jTFNomEquip.setText("");
+        jCBOrigen.setSelectedIndex(0);
+        jCBDestino.setSelectedIndex(0);
+        jTAResRec.setText("");
+        datos.getGrafo().limpiarRecorrido();
+        panelDibujo.repaint();
+    }//GEN-LAST:event_jButLimpiarActionPerformed
+
+    private void jButAleatorioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatorioActionPerformed
+        Grafo g = datos.getGrafo();
+        if (g.lleno()) {
+            JOptionPane.showMessageDialog(this, "El grafo está lleno (máximo 10 vértices)!!");
+            return;
+        }
+        String nombre = prueba.equipoAlAzar(g);
+        if (nombre == null) {
+            JOptionPane.showMessageDialog(this, "Ya se usaron todos los nombres de prueba!!");
+        } else {
+            jTFNomEquip.setText(nombre);
+        }
+    }//GEN-LAST:event_jButAleatorioActionPerformed
 
     /**
      * @param args the command line arguments

@@ -22,6 +22,8 @@ public class Datos {
     private colaPrioridad fila;
     //lista de pendientes
     private LinkedList resueltas;
+    //grafo de conexiones de la institución
+    private Grafo grafo;
 
     //constructor
     public Datos() {
@@ -30,6 +32,7 @@ public class Datos {
         historial = new Stack<>(3 * tot);//se multiplica por tres porque se pueden generar 3 operaciones
         fila = new colaPrioridad();
         resueltas = new LinkedList();
+        grafo = new Grafo();
     }
 
     //getters y setters
@@ -84,6 +87,14 @@ public class Datos {
 
     public void setResueltas(LinkedList resueltas) {
         this.resueltas = resueltas;
+    }
+    
+    public Grafo getGrafo() {
+        return grafo;
+    }
+
+    public void setGrafo(Grafo grafo) {
+        this.grafo = grafo;
     }
 
     //verifica si el arreglo ya no tiene espacio

@@ -20,6 +20,7 @@ public class DatosPrueba {
     private String[] prioridades = {"Alta", "Media", "Baja"};
     private String[] problemas = {"No enciende el equipo", "Sin acceso a internet", "Error al abrir el programa",
         "La impresora no responde", "La pantalla parpadea", "El correo no sincroniza"};
+    private String[] equiposRed = {"Switch", "Firewall", "Laptop", "Access Point", "Servidor BD", "PC-Compras", "Scanner"};
 
     // Elige un elemento cualquiera del arreglo.
     private String elegir(String[] opciones) {
@@ -98,4 +99,16 @@ public class DatosPrueba {
     public String folioAlAzar() {
         return ""+(1+rnd.nextInt(99));
     }
+
+    public String equipoAlAzar(Grafo g) {
+        int ini = rnd.nextInt(equiposRed.length);
+        for (int k = 0; k < equiposRed.length; k++) {
+            String candidato = equiposRed[(ini + k) % equiposRed.length];
+            if (g.buscarVertice(candidato) == -1) {
+                return candidato;
+            }
+        }
+        return null;
+    }
+
 }

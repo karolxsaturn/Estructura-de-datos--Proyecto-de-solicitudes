@@ -26,6 +26,7 @@ public class FormMenu extends javax.swing.JFrame {
         initComponents();
         setLocationRelativeTo(null);
         DatosPrueba prueba = new DatosPrueba();
+        datos.getGrafo().cargarPrueba();
     }
 
     /**
@@ -179,7 +180,9 @@ public class FormMenu extends javax.swing.JFrame {
                     break;
 
                 case "Mapa de conexiones de la institución":
-
+                    FormModulo7 mapa = new FormModulo7();
+                    mapa.setDatos(datos);
+                    mapa.setVisible(true);
                     this.jCBOpciones.setSelectedIndex(0);
                     break;
 
