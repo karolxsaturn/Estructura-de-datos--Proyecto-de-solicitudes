@@ -34,6 +34,7 @@ public class FormModulo4 extends javax.swing.JFrame {
         this.modelo = (DefaultTableModel) jTabPila.getModel();
     }
 
+    //recibe los datos de formularios anteriores y los carga en la pila
     public void setDatos(Datos datos) {
         this.datos = datos;
         actualizar();
@@ -225,10 +226,12 @@ public class FormModulo4 extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButApilarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButApilarActionPerformed
+        //revisamos que haya elementos en la pila
         if (datos.getHistorial().isFull()) {
             JOptionPane.showMessageDialog(this, "La pila está llena.");
             return;
         }
+        //verifica que el usuario seleccione bien
         String op = jCBOpera.getSelectedItem() + "";
         if (op.equals("Seleccione Aquí")) {
             JOptionPane.showMessageDialog(this, "Seleccione una operación.");
@@ -239,6 +242,7 @@ public class FormModulo4 extends javax.swing.JFrame {
             if (folio <= 0) {
                 JOptionPane.showMessageDialog(this, "El folio debe ser mayor a 0.");
             } else {
+                //armamos el texto de la operacion lo metemos al tope de la pila y limpiamos campos
                 String registro = op + " - Folio " + folio;
                 datos.getHistorial().push(registro);
                 ultAcc = "Apiló: " + registro;
@@ -256,6 +260,7 @@ public class FormModulo4 extends javax.swing.JFrame {
         if (datos.getHistorial().isEmpty()) {
             JOptionPane.showMessageDialog(this, "La pila está vacía.");
         } else {
+            //sacamos el ultimo elemento y se actualiza
             String sacado = datos.getHistorial().pop();
             ultAcc = "Desapiló: " + sacado;
             actualizar();
@@ -267,6 +272,7 @@ public class FormModulo4 extends javax.swing.JFrame {
         if (datos.getHistorial().isEmpty()) {
             JOptionPane.showMessageDialog(this, "La pila está vacía.");
         } else {
+            //se consulta el tope
             String tope = datos.getHistorial().showTop();
             ultAcc = "Consultó tope: " + tope;
             actualizar();
@@ -275,9 +281,11 @@ public class FormModulo4 extends javax.swing.JFrame {
     }//GEN-LAST:event_jButConsultarTopeActionPerformed
 
     private void jButAleatorioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatorioActionPerformed
+        //rellena rapido una operacion y un folio al azar para hacer pruebas mas agil
         jCBOpera.setSelectedItem(prueba.operacionAlAzar());
         jTFFolio.setText(prueba.folioAlAzar());
     }//GEN-LAST:event_jButAleatorioActionPerformed
+    //refresca la tabla, el textarea y el indicador visual del tope
     private void actualizar() {
         if (datos == null || datos.getHistorial() == null) {
             return;
@@ -288,11 +296,14 @@ public class FormModulo4 extends javax.swing.JFrame {
             this.jLabTope.setVisible(false);
             return;
         }
+        //usamos una pila auxiliar para no perder el orden original al recorrer la pila real
         Stack<String> pilaOg = datos.getHistorial();
+        //usamos un auxiliar para no perder nada del original
         Stack<String> aux = new Stack<String>(pilaOg.getTop() + 1);
         int posAct = pilaOg.getTop();
         int fila = 0;
         String cad = ultAcc + "\n";
+        //vaciamos la pilaOg hacia el aux 
         while (!pilaOg.isEmpty()) {
             String op = pilaOg.pop();
             aux.push(op);
@@ -307,11 +318,13 @@ public class FormModulo4 extends javax.swing.JFrame {
             posAct--;
             fila++;
         }
+        //se regresa a la pilaOg
         while (!aux.isEmpty()) {
             pilaOg.push(aux.pop());
         }
         jTAOpera.setText(cad);
         if (fila > 0) {
+            //selecciona la primera fila
             jTabPila.setRowSelectionInterval(0, 0);
         }
         this.jLabTope.setVisible(true);
