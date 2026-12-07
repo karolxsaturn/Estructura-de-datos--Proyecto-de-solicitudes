@@ -20,8 +20,7 @@ public class FormModulo7 extends javax.swing.JFrame {
     /**
      * Creates new form FormModulo1
      */
-    //atributos
-    private Datos datos;
+    
     
         
 
