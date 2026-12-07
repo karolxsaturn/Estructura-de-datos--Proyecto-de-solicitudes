@@ -6,7 +6,7 @@ package Forms;
 
 import Classes.Datos;
 import Classes.DatosPrueba;
-import Classes.Solicitud;
+import Classes.Stack;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
@@ -24,11 +24,14 @@ public class FormModulo4 extends javax.swing.JFrame {
     //atributos
     private Datos datos;
     private DatosPrueba prueba;
+    private DefaultTableModel modelo;
+    private String ultAcc="";
 
     public FormModulo4() {
         initComponents();
         setLocationRelativeTo(null);
         this.prueba = new DatosPrueba();
+        this.modelo= (DefaultTableModel) jTabPila.getModel();
     }
 
     public void setDatos(Datos datos) {
@@ -168,12 +171,11 @@ public class FormModulo4 extends javax.swing.JFrame {
                         .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 22, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(71, 71, 71))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 380, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(27, 27, 27))))
+                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 380, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 362, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(27, 27, 27))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -227,20 +229,20 @@ public class FormModulo4 extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "La pila está llena.");
             return;
         }
-
-        String op = (String) jCBOpera.getSelectedItem();
-        String textoFolio = jTFFolio.getText();
-
+        String op = jCBOpera.getSelectedItem()+"";
+        int folio = Integer.parseInt(jTFFolio.getText());
         if (op.equals("Seleccione Aquí")) {
             JOptionPane.showMessageDialog(this, "Seleccione una operación.");
-        } else if (textoFolio.equals("")) {
+        } else if (folio==0) {
             JOptionPane.showMessageDialog(this, "Escriba un folio.");
         } else {
-            int folio = Integer.parseInt(textoFolio);
-            datos.getHistorial().push(op + " - Folio " + folio);
+            String registro = op + " - Folio " + folio;
+            datos.getHistorial().push(registro);
+            ultAcc= "Apiló: "+registro;
             jTFFolio.setText("");
             jCBOpera.setSelectedIndex(0);
             actualizar();
+            JOptionPane.showMessageDialog(rootPane, "Se apiló: "+registro);
         }
     }//GEN-LAST:event_jButApilarActionPerformed
 
@@ -249,6 +251,7 @@ public class FormModulo4 extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "La pila está vacía.");
         } else {
             String sacado = datos.getHistorial().pop();
+            ultAcc = "Desapiló: "+sacado;
             actualizar();
             JOptionPane.showMessageDialog(this, "Se desapiló: " + sacado);
         }
@@ -259,6 +262,8 @@ public class FormModulo4 extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "La pila está vacía.");
         } else {
             String tope = datos.getHistorial().showTop();
+            ultAcc= "Consultó tope: "+tope;
+            actualizar();
             JOptionPane.showMessageDialog(this, "Tope actual: " + tope);
         }
     }//GEN-LAST:event_jButConsultarTopeActionPerformed
@@ -271,51 +276,40 @@ public class FormModulo4 extends javax.swing.JFrame {
         if (datos == null || datos.getHistorial() == null) {
             return;
         }
-
-        DefaultTableModel modelo = (DefaultTableModel) jTabPila.getModel();
         modelo.setRowCount(0);
-        jTAOpera.setText("");
-
         if (datos.getHistorial().isEmpty()) {
+            jTAOpera.setText(ultAcc);
             this.jLabTope.setVisible(false);
             return;
         }
-
-        Classes.Stack<String> pilaOrig = datos.getHistorial();
-        Classes.Stack<String> aux = new Classes.Stack<String>(pilaOrig.getTop() + 1);
-        String texto = "";
-        int posActual = pilaOrig.getTop();
+        Stack<String> pilaOg = datos.getHistorial();
+        Stack<String> aux = new Stack<String>(pilaOg.getTop() + 1);
+        int posAct = pilaOg.getTop();
         int fila = 0;
-
-        while (!pilaOrig.isEmpty()) {
-            String op = pilaOrig.pop();
+        String cad = ultAcc + "\n";
+        while (!pilaOg.isEmpty()) {
+            String op = pilaOg.pop();
             aux.push(op);
-
-            String etiquetaPos;
+            String etiPos;
             if (fila == 0) {
-                etiquetaPos = "TOPE (" + posActual + ")";
+                etiPos = "Tope (" + posAct + ")";
             } else {
-                etiquetaPos = "" + posActual;
+                etiPos = "" + posAct;
             }
-
-            modelo.addRow(new Object[]{etiquetaPos, op});
-            texto = texto + op + "\n";
-            posActual--;
+            modelo.addRow(new Object[]{etiPos, op});
+            cad = cad + op + "\n";
+            posAct--;
             fila++;
         }
-
         while (!aux.isEmpty()) {
-            pilaOrig.push(aux.pop());
+            pilaOg.push(aux.pop());
         }
-
-        jTAOpera.setText(texto);
+        jTAOpera.setText(cad);
         if (fila > 0) {
             jTabPila.setRowSelectionInterval(0, 0);
         }
-        this.jLabTope.setLocation(this.jLabTope.getX(), jTabPila.getY() + 24);
         this.jLabTope.setVisible(true);
     }
-
     /**
      * @param args the command line arguments
      */
