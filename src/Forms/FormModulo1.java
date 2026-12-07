@@ -33,6 +33,7 @@ public class FormModulo1 extends javax.swing.JFrame {
         this.prueba = new DatosPrueba();
     }
 
+    //trae los datos de los formularios anteriores
     public void setDatos(Datos datos) {
         this.datos = datos;
         actualizarTab();
@@ -249,6 +250,7 @@ public class FormModulo1 extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButConsuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButConsuActionPerformed
+        //si no hay nada registrado se avisa al usuario
         if (datos.getCont() == 0) {
             JOptionPane.showMessageDialog(this, "No hay solicitudes registradas.");
         }
@@ -263,7 +265,7 @@ public class FormModulo1 extends javax.swing.JFrame {
             String desc = jTFDescProb.getText();
             String fecha = jTFFechaReg.getText();
 
-            //validaciones
+            //validaciones de limites, duplicados y campos vacios antes de guardar
             if (datos.lleno()) {
                 JOptionPane.showMessageDialog(this, "El arreglo está lleno (solo acepta un máximo 15 solicitudes)!!");
                 return;
@@ -281,6 +283,7 @@ public class FormModulo1 extends javax.swing.JFrame {
                 Solicitud soli = new Solicitud(folio, nombre, jCBDepar.getSelectedItem() + "", desc, jCBTipProb.getSelectedItem() + "", jCBPriori.getSelectedItem() + "", fecha);
                 //la agrega en el arreglo
                 datos.agregar(soli);
+                //se actualiza la tabla
                 actualizarTab();
                 JOptionPane.showMessageDialog(this, "Solicitud registrada con éxito!!!");
 
@@ -294,10 +297,12 @@ public class FormModulo1 extends javax.swing.JFrame {
     }//GEN-LAST:event_jButRegisActionPerformed
 
     private void jButLimpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpActionPerformed
+        //limpia los campos de texto
         limpiarCamp();
     }//GEN-LAST:event_jButLimpActionPerformed
 
     private void jButAleatorioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatorioActionPerformed
+        //rellena el form con una solicitud de prueba
         Solicitud s = prueba.generar(datos);
         jTFFolio.setText(s.getFolio() + "");
         jTFNomUsu.setText(s.getNombreUsuario());
@@ -308,6 +313,7 @@ public class FormModulo1 extends javax.swing.JFrame {
         jTFFechaReg.setText(s.getFechaRegistro());
     }//GEN-LAST:event_jButAleatorioActionPerformed
 
+    //limpia la tabla y la vuelve a llenar con todas las solicitudes
     private void actualizarTab() {
         modelo.setRowCount(0); // borra las filas actuales
         for (int i = 0; i < datos.getCont(); i++) {
@@ -316,6 +322,7 @@ public class FormModulo1 extends javax.swing.JFrame {
         }
     }
 
+    //limpia los campos de texto
     private void limpiarCamp() {
         this.jTFFolio.setText("");
         this.jTFNomUsu.setText("");

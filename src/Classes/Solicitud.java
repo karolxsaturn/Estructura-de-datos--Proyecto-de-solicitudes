@@ -112,6 +112,7 @@ public class Solicitud {
         this.solucion = solucion;
     }
 
+    //toString
     @Override
     public String toString() {
         return "Solicitud con folio\n" + "Folio: " + folio + ", Nombre de Usuario: " + nombreUsuario + ", Departamento: " + departamento + ", Descripcion: " + descripcion + ", Tipo de Problema: " + tipoProblema + ", Prioridad: " + prioridad + ", Fecha de Registro: " + fechaRegistro + ", estado=" + estado + ", Solucion: " + solucion;
