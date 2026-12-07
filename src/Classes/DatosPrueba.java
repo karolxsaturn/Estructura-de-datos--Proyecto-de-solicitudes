@@ -12,29 +12,30 @@ import java.util.Random;
  */
 public class DatosPrueba {
 
+    //atributos para generar aleatorios
     private Random rnd = new Random();
-
     private String[] nombres = {"Ana López", "Luis Pérez", "María Soto", "Carlos Ruiz", "Elena Vega", "Jorge Díaz"};
     private String[] departamentos = {"Sistemas", "Contabilidad", "Recursos Humanos", "Dirección", "Almacén"};
     private String[] tipos = {"Hardware", "Software", "Red", "Otro"};
     private String[] prioridades = {"Alta", "Media", "Baja"};
-    private String[] problemas = {"No enciende el equipo", "Sin acceso a internet", "Error al abrir el programa",
-        "La impresora no responde", "La pantalla parpadea", "El correo no sincroniza"};
+    private String[] problemas = {"No enciende el equipo", "Sin acceso a internet", "Error al abrir el programa", "La impresora no responde", "La pantalla parpadea", "El correo no sincroniza"};
     private String[] equiposRed = {"Switch", "Firewall", "Laptop", "Access Point", "Servidor BD", "PC-Compras", "Scanner"};
+    private String[] soluciones = {"Se reinició el equipo", "Se reinstaló el software","Se cambió el cable de red", "Se reemplazó la pieza dañada", "Se actualizó el controlador"};
+    private String[] operaciones = {"Registro", "Inicio de atencion", "Resolucion"};
 
-    // Elige un elemento cualquiera del arreglo.
+    //elige un elemento cualquiera del arreglo
     private String elegir(String[] opciones) {
         return opciones[rnd.nextInt(opciones.length)];
     }
 
-    // Mete a la cola las primeras solicitudes registradas.
+    //mete a la cola las primeras solicitudes registradas
     public void encolar(Datos datos, int cantidad) {
         for (int i = 0; i < cantidad && i < datos.getCont(); i++) {
             datos.getCola().insertar(datos.getSoli(i));
         }
     }
 
-    // Crea una solicitud al azar con un folio que todavía no existe. No la registra.
+    //crea una solicitud al azar con un folio que todavía no existe no la registra
     public Solicitud generar(Datos datos) {
         int folio;
         do {
@@ -46,19 +47,19 @@ public class DatosPrueba {
                 elegir(tipos), elegir(prioridades), fecha);
     }
 
-    //Registra varias solicitudes al azar.
+    //registra varias solicitudes al azar
     public void cargar(Datos datos, int cantidad) {
         for (int i = 0; i < cantidad && !datos.lleno(); i++) {
             datos.agregar(generar(datos));
         }
     }
 
-    // Una solicitud puede insertarse si está pendiente y todavía no está en la cola.
+    //Una solicitud puede insertarse si está pendiente y todavia no esta en la cola
     private boolean esCandidata(Datos datos, Solicitud s) {
         return s.getEstado().equals("Pendiente") && !datos.getCola().contiene(s.getFolio());
     }
 
-// Devuelve una solicitud candidata elegida al azar, o null si no hay ninguna.
+    //devuelve una solicitud candidata elegida al azar o null si no hay ninguna
     public Solicitud pendienteAlAzar(Datos datos) {
         int disponibles = 0;
         for (int i = 0; i < datos.getCont(); i++) {
@@ -70,7 +71,7 @@ public class DatosPrueba {
             return null;
         }
 
-        int elegida = rnd.nextInt(disponibles);   // posición entre las candidatas
+        int elegida = rnd.nextInt(disponibles);
         for (int i = 0; i < datos.getCont(); i++) {
             Solicitud s = datos.getSoli(i);
             if (esCandidata(datos, s)) {
@@ -83,23 +84,21 @@ public class DatosPrueba {
         return null;
     }
 
-    private String[] soluciones = {"Se reinició el equipo", "Se reinstaló el software",
-        "Se cambió el cable de red", "Se reemplazó la pieza dañada", "Se actualizó el controlador"};
-
+    //devuelve una solucion de prueba al azar
     public String solucionAlAzar() {
         return elegir(soluciones);
     }
-    
-    private String[] operaciones = {"Registro", "Inicio de atencion", "Resolucion"};
 
+    //devuelve una operacion de prueba al azar para la pila del historial
     public String operacionAlAzar() {
         return elegir(operaciones);
     }
-
+    //regresa un folio aleatorio en forma de texto
     public String folioAlAzar() {
-        return ""+(1+rnd.nextInt(99));
+        return "" + (1 + rnd.nextInt(99));
     }
 
+    //busca un equipo de red que aun no exista en el grafo si ya están todos devuelve null
     public String equipoAlAzar(Grafo g) {
         int ini = rnd.nextInt(equiposRed.length);
         for (int k = 0; k < equiposRed.length; k++) {
