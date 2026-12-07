@@ -108,6 +108,7 @@ public class Datos {
         }
         soli[cont] = s;
         cont++;
+        historial.push("Registro de folio: "+s.getFolio());
         return true;
     }
     //devuelve la solicitud con ese folio o null si no existe

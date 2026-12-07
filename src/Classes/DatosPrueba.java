@@ -88,4 +88,14 @@ public class DatosPrueba {
     public String solucionAlAzar() {
         return elegir(soluciones);
     }
+    
+    private String[] operaciones = {"Registro", "Inicio de atencion", "Resolucion"};
+
+    public String operacionAlAzar() {
+        return elegir(operaciones);
+    }
+
+    public String folioAlAzar() {
+        return ""+(1+rnd.nextInt(99));
+    }
 }

@@ -5,6 +5,7 @@
 package Forms;
 
 import Classes.Datos;
+import Classes.DatosPrueba;
 import Classes.Solicitud;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
@@ -22,12 +23,17 @@ public class FormModulo4 extends javax.swing.JFrame {
      */
     //atributos
     private Datos datos;
-    
-        
+    private DatosPrueba prueba;
 
     public FormModulo4() {
         initComponents();
-        
+        setLocationRelativeTo(null);
+        this.prueba = new DatosPrueba();
+    }
+
+    public void setDatos(Datos datos) {
+        this.datos = datos;
+        actualizar();
     }
 
     /**
@@ -46,18 +52,18 @@ public class FormModulo4 extends javax.swing.JFrame {
         jCBOpera = new javax.swing.JComboBox<>();
         jLabel2 = new javax.swing.JLabel();
         jTFFolio = new javax.swing.JTextField();
-        jButAleatorio1 = new javax.swing.JButton();
-        jButAleatorio2 = new javax.swing.JButton();
+        jButConsultarTope = new javax.swing.JButton();
+        jButDesapilar = new javax.swing.JButton();
         jButApilar = new javax.swing.JButton();
         jLabel3 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTabPila = new javax.swing.JTable();
-        jLabel4 = new javax.swing.JLabel();
+        jLabTope = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
         jTAOpera = new javax.swing.JTextArea();
         jLabel5 = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jPanel1.setBackground(new java.awt.Color(138, 41, 62));
 
@@ -66,6 +72,7 @@ public class FormModulo4 extends javax.swing.JFrame {
         jLabel1.setText("Historial de Operaciones");
 
         jButAleatorio.setText("Aleatorio");
+        jButAleatorio.addActionListener(this::jButAleatorioActionPerformed);
 
         jLabel9.setFont(new java.awt.Font("Segoe Print", 1, 14)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(0, 0, 0));
@@ -77,11 +84,14 @@ public class FormModulo4 extends javax.swing.JFrame {
         jLabel2.setForeground(new java.awt.Color(0, 0, 0));
         jLabel2.setText("Folio:");
 
-        jButAleatorio1.setText("Consultar Tope");
+        jButConsultarTope.setText("Consultar Tope");
+        jButConsultarTope.addActionListener(this::jButConsultarTopeActionPerformed);
 
-        jButAleatorio2.setText("Desapilar");
+        jButDesapilar.setText("Desapilar");
+        jButDesapilar.addActionListener(this::jButDesapilarActionPerformed);
 
         jButApilar.setText("Apilar");
+        jButApilar.addActionListener(this::jButApilarActionPerformed);
 
         jLabel3.setFont(new java.awt.Font("Segoe Print", 1, 14)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(0, 0, 0));
@@ -106,9 +116,9 @@ public class FormModulo4 extends javax.swing.JFrame {
         jTabPila.setRowHeight(30);
         jScrollPane1.setViewportView(jTabPila);
 
-        jLabel4.setFont(new java.awt.Font("Segoe Print", 1, 14)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel4.setText("< Tope");
+        jLabTope.setFont(new java.awt.Font("Segoe Print", 1, 14)); // NOI18N
+        jLabTope.setForeground(new java.awt.Color(0, 0, 0));
+        jLabTope.setText("< Tope");
 
         jTAOpera.setEditable(false);
         jTAOpera.setColumns(20);
@@ -129,7 +139,7 @@ public class FormModulo4 extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(16, 16, 16)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGap(20, 20, 20)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -142,27 +152,27 @@ public class FormModulo4 extends javax.swing.JFrame {
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(jButApilar)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jButAleatorio2)
+                                .addComponent(jButDesapilar)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jButAleatorio1)
+                                .addComponent(jButConsultarTope)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(jButAleatorio))
-                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 224, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(55, 55, 55)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jLabel4))
+                        .addComponent(jLabTope))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(115, 115, 115)
                         .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 36, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 22, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(71, 71, 71))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 366, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 380, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(27, 27, 27))))
         );
         jPanel1Layout.setVerticalGroup(
@@ -182,8 +192,8 @@ public class FormModulo4 extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButAleatorio)
                     .addComponent(jButApilar)
-                    .addComponent(jButAleatorio2)
-                    .addComponent(jButAleatorio1))
+                    .addComponent(jButDesapilar)
+                    .addComponent(jButConsultarTope))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
@@ -194,7 +204,7 @@ public class FormModulo4 extends javax.swing.JFrame {
                     .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 207, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(27, 27, 27)
-                        .addComponent(jLabel4)))
+                        .addComponent(jLabTope)))
                 .addContainerGap(9, Short.MAX_VALUE))
         );
 
@@ -211,6 +221,100 @@ public class FormModulo4 extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jButApilarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButApilarActionPerformed
+        if (datos.getHistorial().isFull()) {
+            JOptionPane.showMessageDialog(this, "La pila está llena.");
+            return;
+        }
+
+        String op = (String) jCBOpera.getSelectedItem();
+        String textoFolio = jTFFolio.getText();
+
+        if (op.equals("Seleccione Aquí")) {
+            JOptionPane.showMessageDialog(this, "Seleccione una operación.");
+        } else if (textoFolio.equals("")) {
+            JOptionPane.showMessageDialog(this, "Escriba un folio.");
+        } else {
+            int folio = Integer.parseInt(textoFolio);
+            datos.getHistorial().push(op + " - Folio " + folio);
+            jTFFolio.setText("");
+            jCBOpera.setSelectedIndex(0);
+            actualizar();
+        }
+    }//GEN-LAST:event_jButApilarActionPerformed
+
+    private void jButDesapilarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButDesapilarActionPerformed
+        if (datos.getHistorial().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "La pila está vacía.");
+        } else {
+            String sacado = datos.getHistorial().pop();
+            actualizar();
+            JOptionPane.showMessageDialog(this, "Se desapiló: " + sacado);
+        }
+    }//GEN-LAST:event_jButDesapilarActionPerformed
+
+    private void jButConsultarTopeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButConsultarTopeActionPerformed
+        if (datos.getHistorial().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "La pila está vacía.");
+        } else {
+            String tope = datos.getHistorial().showTop();
+            JOptionPane.showMessageDialog(this, "Tope actual: " + tope);
+        }
+    }//GEN-LAST:event_jButConsultarTopeActionPerformed
+
+    private void jButAleatorioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatorioActionPerformed
+        jCBOpera.setSelectedItem(prueba.operacionAlAzar());
+        jTFFolio.setText(prueba.folioAlAzar());
+    }//GEN-LAST:event_jButAleatorioActionPerformed
+    private void actualizar() {
+        if (datos == null || datos.getHistorial() == null) {
+            return;
+        }
+
+        DefaultTableModel modelo = (DefaultTableModel) jTabPila.getModel();
+        modelo.setRowCount(0);
+        jTAOpera.setText("");
+
+        if (datos.getHistorial().isEmpty()) {
+            this.jLabTope.setVisible(false);
+            return;
+        }
+
+        Classes.Stack<String> pilaOrig = datos.getHistorial();
+        Classes.Stack<String> aux = new Classes.Stack<String>(pilaOrig.getTop() + 1);
+        String texto = "";
+        int posActual = pilaOrig.getTop();
+        int fila = 0;
+
+        while (!pilaOrig.isEmpty()) {
+            String op = pilaOrig.pop();
+            aux.push(op);
+
+            String etiquetaPos;
+            if (fila == 0) {
+                etiquetaPos = "TOPE (" + posActual + ")";
+            } else {
+                etiquetaPos = "" + posActual;
+            }
+
+            modelo.addRow(new Object[]{etiquetaPos, op});
+            texto = texto + op + "\n";
+            posActual--;
+            fila++;
+        }
+
+        while (!aux.isEmpty()) {
+            pilaOrig.push(aux.pop());
+        }
+
+        jTAOpera.setText(texto);
+        if (fila > 0) {
+            jTabPila.setRowSelectionInterval(0, 0);
+        }
+        this.jLabTope.setLocation(this.jLabTope.getX(), jTabPila.getY() + 24);
+        this.jLabTope.setVisible(true);
+    }
 
     /**
      * @param args the command line arguments
@@ -239,14 +343,14 @@ public class FormModulo4 extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButAleatorio;
-    private javax.swing.JButton jButAleatorio1;
-    private javax.swing.JButton jButAleatorio2;
     private javax.swing.JButton jButApilar;
+    private javax.swing.JButton jButConsultarTope;
+    private javax.swing.JButton jButDesapilar;
     private javax.swing.JComboBox<String> jCBOpera;
+    private javax.swing.JLabel jLabTope;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
