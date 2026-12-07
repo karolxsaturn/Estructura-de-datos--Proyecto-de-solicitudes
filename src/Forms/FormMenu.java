@@ -165,9 +165,11 @@ public class FormMenu extends javax.swing.JFrame {
                     historial.setVisible(true);
                     this.jCBOpciones.setSelectedIndex(0);
                     break;
-
+                    
                 case "Consulta, búsqueda y ordenamiento":
-
+                    FormModulo5 consulta = new FormModulo5();
+                    consulta.setDatos(datos);
+                    consulta.setVisible(true);
                     this.jCBOpciones.setSelectedIndex(0);
                     break;
 
@@ -187,7 +189,7 @@ public class FormMenu extends javax.swing.JFrame {
             }
 
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(rootPane, "Algo salio mal, intenta mas tarde"+e.getMessage());
+            JOptionPane.showMessageDialog(rootPane, "Algo salio mal, intenta mas tarde" + e.getMessage());
         }
     }//GEN-LAST:event_jButAbrirActionPerformed
 

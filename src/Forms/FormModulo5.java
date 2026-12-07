@@ -22,12 +22,17 @@ public class FormModulo5 extends javax.swing.JFrame {
      */
     //atributos
     private Datos datos;
-    
-        
+    private DefaultTableModel modelo;
 
     public FormModulo5() {
         initComponents();
-        
+        setLocationRelativeTo(null);
+        this.modelo = this.modelo = (DefaultTableModel) jTabResults.getModel();
+    }
+
+    public void setDatos(Datos datos) {
+        this.datos = datos;
+        mostrarTodos();
     }
 
     /**
@@ -89,14 +94,19 @@ public class FormModulo5 extends javax.swing.JFrame {
         jCBOrdenar.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione Aquí", "Folio", "Nombre", "Prioridad" }));
 
         jButBuscar.setText("Buscar");
+        jButBuscar.addActionListener(this::jButBuscarActionPerformed);
 
         jButShellSort.setText("Shell Sort");
+        jButShellSort.addActionListener(this::jButShellSortActionPerformed);
 
         jButQuickSort.setText("Quick Sort");
+        jButQuickSort.addActionListener(this::jButQuickSortActionPerformed);
 
-        jButAleatorios.setText("Aleatorio");
+        jButAleatorios.setText("Mostrar Todos");
+        jButAleatorios.addActionListener(this::jButAleatoriosActionPerformed);
 
         jButLimpiar.setText("Limpiar");
+        jButLimpiar.addActionListener(this::jButLimpiarActionPerformed);
 
         jTabResults.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -138,7 +148,7 @@ public class FormModulo5 extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addComponent(jButLimpiar)
                         .addGap(18, 18, 18)
-                        .addComponent(jButAleatorios))
+                        .addComponent(jButAleatorios, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(63, 63, 63)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -215,6 +225,264 @@ public class FormModulo5 extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jButLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButLimpiarActionPerformed
+        //limpia los campos de texto
+        jTFBuscar.setText("");
+        jCBCriterioBus.setSelectedIndex(0);
+        jCBMetodo.setSelectedIndex(0);
+        jCBOrdenar.setSelectedIndex(0);
+        modelo.setRowCount(0);
+    }//GEN-LAST:event_jButLimpiarActionPerformed
+
+    private void jButBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButBuscarActionPerformed
+        if (datos == null || datos.getCont() == 0) {
+            JOptionPane.showMessageDialog(this, "No hay solicitudes registradas.");
+            return;
+        }
+        String crit = jCBCriterioBus.getSelectedItem() + "";
+        String metodo = jCBMetodo.getSelectedItem() + "";
+        String datoTexto = jTFBuscar.getText();
+        if (crit.equals("Seleccione Aquí")) {
+            JOptionPane.showMessageDialog(this, "Seleccione un criterio de búsqueda.");
+            return;
+        }
+        if (metodo.equals("Seleccione Aquí")) {
+            JOptionPane.showMessageDialog(this, "Seleccione un método de búsqueda.");
+            return;
+        }
+        if (datoTexto.equals("")) {
+            JOptionPane.showMessageDialog(this, "Escriba el dato a buscar.");
+            return;
+        }
+        modelo.setRowCount(0);
+        Solicitud[] arr = datos.getSoli();
+        int n = datos.getCont();
+        int encntr = 0;
+        if (metodo.equals("Secuencial")) {
+            int folioBuscado = 0;
+            if (crit.equals("Folio")) {
+                folioBuscado = Integer.parseInt(datoTexto);
+            }
+            for (int i = 0; i < n; i++) {
+                Solicitud s = arr[i];
+                if (s != null) {
+                    boolean coincide = false;
+                    if (crit.equals("Folio")) {
+                        if (s.getFolio() == folioBuscado) {
+                            coincide = true;
+                        }
+                    } else if (crit.equals("Nombre")) {
+                        if (s.getNombreUsuario().equals(datoTexto)) {
+                            coincide = true;
+                        }
+                    } else if (crit.equals("Tipo de problema")) {
+                        if (s.getTipoProblema().equals(datoTexto)) {
+                            coincide = true;
+                        }
+                    }
+
+                    if (coincide) {
+                        agregarFila(s);
+                        encntr++;
+                    }
+                }
+            }
+        } else if (metodo.equals("Binara")) {
+            Solicitud[] cop = new Solicitud[n];
+            for (int i = 0; i < n; i++) {
+                cop[i] = arr[i];
+            }
+            if (crit.equals("Folio")) {
+                int buscado = Integer.parseInt(datoTexto);
+                for (int i = 0; i < n - 1; i++) {
+                    for (int j = 0; j < n - 1 - i; j++) {
+                        if (cop[j].getFolio() > cop[j + 1].getFolio()) {
+                            Solicitud temp = cop[j];
+                            cop[j] = cop[j + 1];
+                            cop[j + 1] = temp;
+                        }
+                    }
+                }
+                int izq = 0;
+                int der = n - 1;
+                while (izq <= der) {
+                    int medio = (izq + der) / 2;
+                    if (cop[medio].getFolio() == buscado) {
+                        agregarFila(cop[medio]);
+                        encntr++;
+                        break;
+                    } else if (cop[medio].getFolio() < buscado) {
+                        izq = medio + 1;
+                    } else {
+                        der = medio - 1;
+                    }
+                }
+            } else if (crit.equals("Nombre")) {
+                for (int i = 0; i < n - 1; i++) {
+                    for (int j = 0; j < n - 1 - i; j++) {
+                        if (cop[j].getNombreUsuario().compareTo(cop[j + 1].getNombreUsuario()) > 0) {
+                            Solicitud temp = cop[j];
+                            cop[j] = cop[j + 1];
+                            cop[j + 1] = temp;
+                        }
+                    }
+                }
+                int izq = 0;
+                int der = n - 1;
+                while (izq <= der) {
+                    int medio = (izq + der) / 2;
+                    int cmp = cop[medio].getNombreUsuario().compareTo(datoTexto);
+                    if (cmp == 0) {
+                        agregarFila(cop[medio]);
+                        encntr++;
+                        break;
+                    } else if (cmp < 0) {
+                        izq = medio + 1;
+                    } else {
+                        der = medio - 1;
+                    }
+                }
+            } else {
+                JOptionPane.showMessageDialog(this, "Para búsqueda binaria use Folio o Nombre.");
+                return;
+            }
+        }
+        if (encntr == 0) {
+            JOptionPane.showMessageDialog(this, "No se encontraron resultados.");
+        }
+    }//GEN-LAST:event_jButBuscarActionPerformed
+
+    private void jButShellSortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButShellSortActionPerformed
+        if (datos == null || datos.getCont() == 0) {
+            JOptionPane.showMessageDialog(this, "No hay solicitudes registradas.");
+            return;
+        }
+        String crit = jCBOrdenar.getSelectedItem() + "";
+        if (crit.equals("Seleccione Aquí")) {
+            JOptionPane.showMessageDialog(this, "Seleccione un criterio para ordenar.");
+            return;
+        }
+        int n = datos.getCont();
+        Solicitud[] arr = datos.getSoli();
+        Solicitud[] cop = new Solicitud[n];
+        for (int i = 0; i < n; i++) {
+            cop[i] = arr[i];
+        }
+        // Algoritmo Shell Sort
+        for (int salto = n / 2; salto > 0; salto = salto / 2) {
+            for (int i = salto; i < n; i++) {
+                Solicitud temp = cop[i];
+                int j = i;
+                while (j >= salto && esMayor(cop[j - salto], temp, crit)) {
+                    cop[j] = cop[j - salto];
+                    j = j - salto;
+                }
+                cop[j] = temp;
+            }
+        }
+        modelo.setRowCount(0);
+        for (int i = 0; i < n; i++) {
+            agregarFila(cop[i]);
+        }
+    }//GEN-LAST:event_jButShellSortActionPerformed
+
+    private void jButQuickSortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButQuickSortActionPerformed
+        if (datos == null || datos.getCont() == 0) {
+            JOptionPane.showMessageDialog(this, "No hay solicitudes registradas.");
+            return;
+        }
+
+        String crit = jCBOrdenar.getSelectedItem() + "";
+        if (crit.equals("Seleccione Aquí")) {
+            JOptionPane.showMessageDialog(this, "Seleccione un criterio para ordenar.");
+            return;
+        }
+
+        int n = datos.getCont();
+        Solicitud[] arr = datos.getSoli();
+        Solicitud[] cop = new Solicitud[n];
+        for (int i = 0; i < n; i++) {
+            cop[i] = arr[i];
+        }
+
+        quickSort(cop, 0, n - 1, crit);
+
+        modelo.setRowCount(0);
+        for (int i = 0; i < n; i++) {
+            agregarFila(cop[i]);
+        }
+    }
+
+    private void quickSort(Solicitud[] cop, int izq, int der, String crit) {
+        int i = izq;
+        int j = der;
+        Solicitud piv = cop[(izq + der) / 2];
+        while (i <= j) {
+            while (esMayor(piv, cop[i], crit)) {
+                i++;
+            }
+            while (esMayor(cop[j], piv, crit)) {
+                j--;
+            }
+            if (i <= j) {
+                Solicitud temp = cop[i];
+                cop[i] = cop[j];
+                cop[j] = temp;
+                i++;
+                j--;
+            }
+        }
+        if (izq < j) {
+            quickSort(cop, izq, j, crit);
+        }
+        if (i < der) {
+            quickSort(cop, i, der, crit);
+        }
+    }//GEN-LAST:event_jButQuickSortActionPerformed
+
+    private void jButAleatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatoriosActionPerformed
+        this.mostrarTodos();
+    }//GEN-LAST:event_jButAleatoriosActionPerformed
+    //aqui recorreremos las solicitudes guardadas en datos para agregarlas mediante el modelo
+    private void agregarFila(Solicitud s) {
+        modelo.addRow(new Object[]{s.getFolio(), s.getNombreUsuario(), s.getDepartamento(), s.getDescripcion(), s.getTipoProblema(), s.getPrioridad(), s.getFechaRegistro(), s.getEstado()});
+    }
+
+    private void mostrarTodos() {
+        if (datos == null) {
+            return;
+        }
+        modelo.setRowCount(0);
+        Solicitud[] arr = datos.getSoli();
+        int n = datos.getCont();
+        for (int i = 0; i < n; i++) {
+            if (arr[i] != null) {
+                agregarFila(arr[i]);
+            }
+        }
+    }
+
+    private int valorPrioridad(String p) {
+        if (p.equals("Alta")) {
+            return 1;
+        } else if (p.equals("Media")) {
+            return 2;
+        } else {
+            return 3;
+        }
+    }
+
+    private boolean esMayor(Solicitud a, Solicitud b, String crit) {
+        if (crit.equals("Folio")) {
+            return a.getFolio() > b.getFolio();
+        } else if (crit.equals("Nombre")) {
+            return a.getNombreUsuario().compareTo(b.getNombreUsuario()) > 0;
+        } else if (crit.equals("Prioridad")) {
+            return valorPrioridad(a.getPrioridad()) > valorPrioridad(b.getPrioridad());
+        }
+        return false;
+    }
 
     /**
      * @param args the command line arguments
