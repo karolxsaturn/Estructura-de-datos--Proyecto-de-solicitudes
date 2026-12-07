@@ -30,6 +30,7 @@ public class FormModulo2 extends javax.swing.JFrame {
         this.prueba = new DatosPrueba();
     }
 
+    // el menu lo llama al abrir el form para compartir los datos
     public void setDatos(Datos datos) {
         this.datos = datos;
         actualizar();
@@ -257,6 +258,7 @@ public class FormModulo2 extends javax.swing.JFrame {
             int folio = Integer.parseInt(jTFFolio.getText());
             Solicitud s = datos.buscar(folio);
 
+             // solo entran las que existen, siguen pendientes y no estan ya en la cola
             if (s == null) {
                 JOptionPane.showMessageDialog(this, "No existe una solicitud con ese folio.");
             } else if (!s.getEstado().equals("Pendiente")) {
@@ -277,6 +279,7 @@ public class FormModulo2 extends javax.swing.JFrame {
         if (datos.getCola().isEmpty()) {
             JOptionPane.showMessageDialog(this, "La cola está vacía.");
         } else {
+            //la saca del frente, las altas primero, luego medias y bajas
             Solicitud s = datos.atender();
             actualizar();
             JOptionPane.showMessageDialog(this, "Se atiende el folio " + s.getFolio()
@@ -287,6 +290,7 @@ public class FormModulo2 extends javax.swing.JFrame {
     private void jButAleatorioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatorioActionPerformed
         Solicitud s = prueba.pendienteAlAzar(datos);
         if (s == null) {
+            // ya estan todas en la cola o no hay registradas
             JOptionPane.showMessageDialog(this, "No hay solicitudes pendientes por insertar. Registra más en el módulo 1.");
         } else {
             datos.getCola().insertar(s);
@@ -303,6 +307,7 @@ public class FormModulo2 extends javax.swing.JFrame {
         actualizarPendientes();
     }
 
+    // pinta la cola en la tabla, el frente queda a la derecha
     private void actualizarCola() {
         int n = datos.getCola().length();
         for (int c = 0; c < jTabCola.getColumnCount(); c++) {
@@ -314,7 +319,8 @@ public class FormModulo2 extends javax.swing.JFrame {
             }
         }
     }
-
+    
+    // llena la tabla de abajo segun el filtro del combo
     private void actualizarPendientes() {
         DefaultTableModel modelo = (DefaultTableModel) jTabPendiente.getModel();
         modelo.setRowCount(0);
