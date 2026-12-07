@@ -74,7 +74,7 @@ public class FormModulo5 extends javax.swing.JFrame {
 
         jLabel6.setFont(new java.awt.Font("Segoe Print", 1, 14)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel6.setText("Dato a buscar:");
+        jLabel6.setText("Folio a buscar:");
 
         jLabel7.setFont(new java.awt.Font("Segoe Print", 1, 14)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(0, 0, 0));
