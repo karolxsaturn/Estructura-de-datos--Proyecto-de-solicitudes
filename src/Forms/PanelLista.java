@@ -7,6 +7,12 @@ import java.awt.Color;
 import java.awt.Graphics;
 import javax.swing.JPanel;
 
+
+/**
+*
+*@author Karol
+*/
+
 /* esta clase dibuja en un panel la lista enlazada: una caja por nodo con su folio,
  * una flecha hacia el siguiente siguendo el orden de "primero", "ultimo" y "null" al final
  * el nodo "actual" se pinta de amarillo

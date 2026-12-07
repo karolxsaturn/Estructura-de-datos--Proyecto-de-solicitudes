@@ -8,9 +8,8 @@ import javax.swing.JOptionPane;
 
 /**
  *
- * @author aa708
+ * @author Karol
  */
-//Karol Elisa Pastrana Gutiérrez
 public class Queue<T> {
 
     //attributes 

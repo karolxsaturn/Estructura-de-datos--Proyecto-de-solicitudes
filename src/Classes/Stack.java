@@ -11,7 +11,6 @@ import javax.swing.JOptionPane;
  * @author Karol
  */
 
-//KAROL ELISA PASTRANA GUTIÉRREZ
 public class Stack<T> {
 
     //attributes

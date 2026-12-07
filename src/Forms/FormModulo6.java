@@ -5,9 +5,11 @@
 package Forms;
 
 import Classes.Datos;
-import Classes.Solicitud;
+import Classes.DatosPrueba;
 import javax.swing.JOptionPane;
-import javax.swing.table.DefaultTableModel;
+import Classes.NodeBT;
+import Classes.Solicitud;
+import Classes.Tree;
 
 /**
  *
@@ -22,12 +24,23 @@ public class FormModulo6 extends javax.swing.JFrame {
      */
     //atributos
     private Datos datos;
-    
-        
+    private PanelArbol panArb;
+    private DatosPrueba prueba;
 
     public FormModulo6() {
         initComponents();
-        
+        setLocationRelativeTo(null);
+        this.panArb = new PanelArbol();
+        this.prueba = new DatosPrueba();
+        //el dibujo va dentro del panel que esata en el form con su tamaño original
+        panArb.setPreferredSize(new java.awt.Dimension(500, 300));
+        jPanArbol.setLayout(new java.awt.BorderLayout());
+        jPanArbol.add(panArb, java.awt.BorderLayout.CENTER);
+    }
+
+    public void setDatos(Datos datos) {
+        this.datos = datos;
+        actualizar();
     }
 
     /**
@@ -51,14 +64,13 @@ public class FormModulo6 extends javax.swing.JFrame {
         jPanArbol = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTARec = new javax.swing.JTextArea();
         jLabel5 = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
         jTAEstadis = new javax.swing.JTextArea();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jPanel1.setBackground(new java.awt.Color(138, 41, 62));
 
@@ -71,14 +83,19 @@ public class FormModulo6 extends javax.swing.JFrame {
         jLabel6.setText("Folio:");
 
         jButPreorden.setText("Preorden");
+        jButPreorden.addActionListener(this::jButPreordenActionPerformed);
 
         jButInorden.setText("Inorden");
+        jButInorden.addActionListener(this::jButInordenActionPerformed);
 
         jButPostorden.setText("Postorden");
+        jButPostorden.addActionListener(this::jButPostordenActionPerformed);
 
         jButBusFolio.setText("Buscar Folio");
+        jButBusFolio.addActionListener(this::jButBusFolioActionPerformed);
 
         jButAleatorio.setText("Aleatorio");
+        jButAleatorio.addActionListener(this::jButAleatorioActionPerformed);
 
         javax.swing.GroupLayout jPanArbolLayout = new javax.swing.GroupLayout(jPanArbol);
         jPanArbol.setLayout(jPanArbolLayout);
@@ -98,10 +115,6 @@ public class FormModulo6 extends javax.swing.JFrame {
         jLabel3.setFont(new java.awt.Font("Segoe Print", 1, 14)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(0, 0, 0));
         jLabel3.setText("Resultado del Recorrido:");
-
-        jLabel4.setFont(new java.awt.Font("Segoe Print", 1, 14)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel4.setText("Raíz");
 
         jTARec.setEditable(false);
         jTARec.setColumns(20);
@@ -140,10 +153,7 @@ public class FormModulo6 extends javax.swing.JFrame {
                         .addContainerGap(22, Short.MAX_VALUE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(55, 55, 55)
-                                .addComponent(jLabel4))
+                            .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGap(10, 10, 10)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -202,14 +212,9 @@ public class FormModulo6 extends javax.swing.JFrame {
                                 .addComponent(jButBusFolio)
                                 .addComponent(jButAleatorio)))
                         .addGap(18, 18, 18)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jPanArbol, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jLabel4)
-                                .addGap(0, 0, Short.MAX_VALUE)))))
+                        .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jPanArbol, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(22, 22, 22))
         );
 
@@ -226,6 +231,90 @@ public class FormModulo6 extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jButInordenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButInordenActionPerformed
+        recorrer("Inorden");
+    }//GEN-LAST:event_jButInordenActionPerformed
+
+    private void jButPreordenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButPreordenActionPerformed
+        recorrer("Preorden");
+    }//GEN-LAST:event_jButPreordenActionPerformed
+
+    private void jButPostordenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButPostordenActionPerformed
+        recorrer("Postorden");
+    }//GEN-LAST:event_jButPostordenActionPerformed
+
+    private void jButBusFolioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButBusFolioActionPerformed
+        Tree<Integer> arbol = datos.getIndice();
+        if (arbol.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "El árbol está vacío.");
+            return;
+        }
+        try {
+            int folio = Integer.parseInt(jTFFolio.getText());
+            NodeBT nodo = arbol.BinarySearch(folio);
+            if (nodo == null) {
+                panArb.setResaltado(-1);
+                panArb.repaint();
+                JOptionPane.showMessageDialog(this, "No se encontró el folio " + folio + ".");
+            } else {
+                Solicitud s = datos.buscar(folio);
+                panArb.setResaltado(folio);
+                panArb.repaint();
+                JOptionPane.showMessageDialog(this, "Folio encontrado: " + folio
+                        + "\nUsuario: " + s.getNombreUsuario()
+                        + "\nTipo: " + s.getTipoProblema()
+                        + "\nEstado: " + s.getEstado());
+            }
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "El folio debe ser un número entero.");
+        }
+    }//GEN-LAST:event_jButBusFolioActionPerformed
+
+    private void jButAleatorioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAleatorioActionPerformed
+        if (datos.lleno()) {
+            JOptionPane.showMessageDialog(this, "El arreglo está lleno (solo acepta un máximo 15 solicitudes)!!");
+            return;
+        }
+        Solicitud s = prueba.generar(datos);
+        datos.agregar(s);
+        actualizar();
+        //el nodo recien insertado se ve amarillo
+        panArb.setResaltado(s.getFolio());   
+        panArb.repaint();
+    }//GEN-LAST:event_jButAleatorioActionPerformed
+
+    private void actualizar() {
+        panArb.setArbol(datos.getIndice());
+        panArb.setResaltado(-1);
+        panArb.repaint();
+        mostrarEstadisticas();
+    }
+
+    private void mostrarEstadisticas() {
+        Tree<Integer> arbol = datos.getIndice();
+        NodeBT raiz = arbol.getRoot();
+        int pendientes = datos.contarEstado(raiz, "Pendiente") + datos.contarEstado(raiz, "Por atender");
+        jTAEstadis.setText("Total registradas: " + arbol.countNodes(raiz, 0) + "\nPendientes: " + pendientes + "\nEn atención: " + datos.contarEstado(raiz, "En atención") + "\nResueltas: " + datos.contarEstado(raiz, "Resuelta") + "\nPor tipo de problema:\n" + "   Hardware: " + datos.contarTipo(raiz, "Hardware") + "\n" + "   Software: " + datos.contarTipo(raiz, "Software") + "\n" + "   Red: " + datos.contarTipo(raiz, "Red") + "\n" + "   Otro: " + datos.contarTipo(raiz, "Otro"));
+    }
+
+    private void recorrer(String tipo) {
+        Tree<Integer> arbol = datos.getIndice();
+        if (arbol.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "El árbol está vacío.");
+            return;
+        }
+        //refresca el dibujo y las estadisticas
+        actualizar();
+        NodeBT raiz = arbol.getRoot();
+        if (tipo.equals("Inorden")) {
+            jTARec.setText("Inorden: " + arbol.inordenTexto(raiz));
+        } else if (tipo.equals("Preorden")) {
+            jTARec.setText("Preorden: " + arbol.preordenTexto(raiz));
+        } else {
+            jTARec.setText("Postorden: " + arbol.postordenTexto(raiz));
+        }
+    }
 
     /**
      * @param args the command line arguments
@@ -261,7 +350,6 @@ public class FormModulo6 extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanArbol;

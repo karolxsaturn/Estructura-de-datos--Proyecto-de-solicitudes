@@ -24,6 +24,8 @@ public class Datos {
     private LinkedList resueltas;
     //grafo de conexiones de la institución
     private Grafo grafo;
+    //arbol para las estadisticas
+    private Tree<Integer> indice;
 
     //constructor
     public Datos() {
@@ -33,6 +35,8 @@ public class Datos {
         fila = new colaPrioridad();
         resueltas = new LinkedList();
         grafo = new Grafo();
+        indice = new Tree<>();
+
     }
 
     //getters y setters
@@ -97,6 +101,14 @@ public class Datos {
         this.grafo = grafo;
     }
 
+    public Tree<Integer> getIndice() {
+        return indice;
+    }
+
+    public void setIndice(Tree<Integer> indice) {
+        this.indice = indice;
+    }
+
     //verifica si el arreglo ya no tiene espacio
     public boolean lleno() {
         return cont == tot;
@@ -119,7 +131,8 @@ public class Datos {
         }
         soli[cont] = s;
         cont++;
-        historial.push("Registro de folio: "+s.getFolio());
+        indice.add(s.getFolio());
+        historial.push("Registro de folio: " + s.getFolio());
         return true;
     }
     //devuelve la solicitud con ese folio o null si no existe
@@ -153,6 +166,30 @@ public class Datos {
         s.setSolucion(solucion);
         resueltas.rightInsert(s);
         historial.push("Resolución folio " + s.getFolio());
+    }
+
+    //recorre el arbol de forma recursiva y cuenta las solicitudes con ese estado
+    public int contarEstado(NodeBT nodo, String estado) {
+        if (nodo == null) {
+            return 0;
+        }
+        int propio = 0;
+        if (buscar((int) nodo.getData()).getEstado().equals(estado)) {
+            propio = 1;
+        }
+        return propio + contarEstado(nodo.getLeft(), estado) + contarEstado(nodo.getRight(), estado);
+    }
+
+    //hace lo mismo que el metodo anterior pero por tipo de problema
+    public int contarTipo(NodeBT nodo, String tipo) {
+        if (nodo == null) {
+            return 0;
+        }
+        int propio = 0;
+        if (buscar((int) nodo.getData()).getTipoProblema().equals(tipo)) {
+            propio = 1;
+        }
+        return propio + contarTipo(nodo.getLeft(), tipo) + contarTipo(nodo.getRight(), tipo);
     }
 
 }
