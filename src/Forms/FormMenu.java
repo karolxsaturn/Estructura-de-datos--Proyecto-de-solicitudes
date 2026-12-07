@@ -12,6 +12,9 @@ import Classes.DatosPrueba;
  *
  * @author Erick
  */
+
+//ERICK GIOVANNI DE LA ROSA IBARRA 25130759
+//KAROL ELISA PASTRANA GUTIÉRREZ 25130832
 public class FormMenu extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormMenu.class.getName());
@@ -24,7 +27,9 @@ public class FormMenu extends javax.swing.JFrame {
      */
     public FormMenu() {
         initComponents();
+        //hace que el formulario salga enmedio de la pantalla
         setLocationRelativeTo(null);
+        //datos y grafo se usan en los formularios
         DatosPrueba prueba = new DatosPrueba();
         datos.getGrafo().cargarPrueba();
     }
@@ -120,11 +125,11 @@ public class FormMenu extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButSalirActionPerformed
-        //
+        //pregunta al usuario si esta seguro de salir
         try {
-            int opcion = javax.swing.JOptionPane.showConfirmDialog(this, "¿Estás seguro de que deseas salir?", "Confirmar salida", javax.swing.JOptionPane.YES_NO_OPTION, javax.swing.JOptionPane.QUESTION_MESSAGE);
+            int opc = javax.swing.JOptionPane.showConfirmDialog(this, "¿Estás seguro de que deseas salir?", "Confirmar salida", javax.swing.JOptionPane.YES_NO_OPTION, javax.swing.JOptionPane.QUESTION_MESSAGE);
 
-            if (opcion == javax.swing.JOptionPane.YES_OPTION) {
+            if (opc == javax.swing.JOptionPane.YES_OPTION) {
                 System.exit(0);
             }
         } catch (Exception e) {
@@ -133,6 +138,7 @@ public class FormMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_jButSalirActionPerformed
 
     private void jButAbrirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButAbrirActionPerformed
+        //se verifican las opciones del combobox dependiendo de cual escogío el usuario abre el form
         try {
             String opc = (String) this.jCBOpciones.getSelectedItem();
 
@@ -140,6 +146,7 @@ public class FormMenu extends javax.swing.JFrame {
 
                 case "Registro de solicitudes":
                     FormModulo1 registro = new FormModulo1();
+                    //pasa los datos de las solucitudes al formulario, lo hace en cada uno de los formularios
                     registro.setDatos(datos);
                     registro.setVisible(true);
                     registro.setLocationRelativeTo(null);

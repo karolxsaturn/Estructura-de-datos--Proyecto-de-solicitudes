@@ -15,7 +15,6 @@ import javax.swing.JPanel;
  * @author Karol
  */
 
-
 // esta clase dibuja en un panel el arbol binario
 public class PanelArbol extends JPanel {
     //atirubutos
@@ -24,14 +23,17 @@ public class PanelArbol extends JPanel {
     private int resaltado = -1;   
     private int radio = 14;
 
+    //setter del arbol
     public void setArbol(Tree<Integer> arbol) {
         this.arbol = arbol;
     }
 
+    //setter del resaltado
     public void setResaltado(int folio) {
         this.resaltado = folio;
     }
 
+    //este es el metodo que se encarga de dibujar el arbol
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
