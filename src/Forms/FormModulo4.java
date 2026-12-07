@@ -25,13 +25,13 @@ public class FormModulo4 extends javax.swing.JFrame {
     private Datos datos;
     private DatosPrueba prueba;
     private DefaultTableModel modelo;
-    private String ultAcc="";
+    private String ultAcc = "";
 
     public FormModulo4() {
         initComponents();
         setLocationRelativeTo(null);
         this.prueba = new DatosPrueba();
-        this.modelo= (DefaultTableModel) jTabPila.getModel();
+        this.modelo = (DefaultTableModel) jTabPila.getModel();
     }
 
     public void setDatos(Datos datos) {
@@ -229,20 +229,26 @@ public class FormModulo4 extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "La pila está llena.");
             return;
         }
-        String op = jCBOpera.getSelectedItem()+"";
-        int folio = Integer.parseInt(jTFFolio.getText());
+        String op = jCBOpera.getSelectedItem() + "";
         if (op.equals("Seleccione Aquí")) {
             JOptionPane.showMessageDialog(this, "Seleccione una operación.");
-        } else if (folio==0) {
-            JOptionPane.showMessageDialog(this, "Escriba un folio.");
-        } else {
-            String registro = op + " - Folio " + folio;
-            datos.getHistorial().push(registro);
-            ultAcc= "Apiló: "+registro;
-            jTFFolio.setText("");
-            jCBOpera.setSelectedIndex(0);
-            actualizar();
-            JOptionPane.showMessageDialog(rootPane, "Se apiló: "+registro);
+            return;
+        }
+        try {
+            int folio = Integer.parseInt(jTFFolio.getText());
+            if (folio <= 0) {
+                JOptionPane.showMessageDialog(this, "El folio debe ser mayor a 0.");
+            } else {
+                String registro = op + " - Folio " + folio;
+                datos.getHistorial().push(registro);
+                ultAcc = "Apiló: " + registro;
+                jTFFolio.setText("");
+                jCBOpera.setSelectedIndex(0);
+                actualizar();
+                JOptionPane.showMessageDialog(rootPane, "Se apiló: " + registro);
+            }
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "El folio debe ser un número entero.");
         }
     }//GEN-LAST:event_jButApilarActionPerformed
 
@@ -251,7 +257,7 @@ public class FormModulo4 extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "La pila está vacía.");
         } else {
             String sacado = datos.getHistorial().pop();
-            ultAcc = "Desapiló: "+sacado;
+            ultAcc = "Desapiló: " + sacado;
             actualizar();
             JOptionPane.showMessageDialog(this, "Se desapiló: " + sacado);
         }
@@ -262,7 +268,7 @@ public class FormModulo4 extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "La pila está vacía.");
         } else {
             String tope = datos.getHistorial().showTop();
-            ultAcc= "Consultó tope: "+tope;
+            ultAcc = "Consultó tope: " + tope;
             actualizar();
             JOptionPane.showMessageDialog(this, "Tope actual: " + tope);
         }
@@ -310,6 +316,7 @@ public class FormModulo4 extends javax.swing.JFrame {
         }
         this.jLabTope.setVisible(true);
     }
+
     /**
      * @param args the command line arguments
      */
